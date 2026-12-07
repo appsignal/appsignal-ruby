@@ -342,7 +342,7 @@ module Appsignal
           "appsignal.config.revision" => revision,
           "appsignal.config.app_path" => config.root_path&.to_s,
           "appsignal.config.platform" => config[:platform],
-          "appsignal.config.language_integration" => "ruby",
+          "appsignal.config.language_integration" => "ruby-#{Appsignal::VERSION}",
           "service.name" => config[:service_name],
           "host.name" => host_name,
           "appsignal.config.filter_attributes" => config[:filter_attributes],

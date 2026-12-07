@@ -31,7 +31,8 @@ if DependencyHelper.opentelemetry_present?
       expect(attrs["appsignal.config.push_api_key"].string_value)
         .to eq(defaults.fetch("APPSIGNAL_PUSH_API_KEY"))
       expect(attrs["appsignal.config.revision"].string_value).to eq("abc1234")
-      expect(attrs["appsignal.config.language_integration"].string_value).to eq("ruby")
+      expect(attrs["appsignal.config.language_integration"].string_value)
+        .to eq("ruby-#{Appsignal::VERSION}")
 
       expect(attrs["appsignal.config.filter_attributes"].array_value.values.map(&:string_value))
         .to eq(["password", "secret"])
