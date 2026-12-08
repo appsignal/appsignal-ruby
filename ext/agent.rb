@@ -6,7 +6,7 @@
 # Modifications to this file will be overwritten with the next agent release.
 
 APPSIGNAL_AGENT_CONFIG = {
-  "version" => "0.37.6",
+  "version" => "0.37.7",
   "mirrors" => [
     "https://d135dj0rjqvssy.cloudfront.net",
     "https://appsignal-agent-releases.global.ssl.fastly.net"
@@ -14,131 +14,131 @@ APPSIGNAL_AGENT_CONFIG = {
   "triples" => {
     "x86_64-darwin" => {
       "static" => {
-        "checksum" => "240c2bf0eeaefb6d1f2e2b9ca59e6cbbfd4cd4a37abd7317c56497d60d72cb14",
+        "checksum" => "ac8ea052e6263e1944d3ef864564de822edcf6a9705580cf8cefc5094a15cb59",
         "filename" => "appsignal-x86_64-darwin-all-static.tar.gz"
       },
       "dynamic" => {
-        "checksum" => "f195267be8f53615ef1d3288bac4d14a713615c92fbd22ea8b50e0f4c12ad827",
+        "checksum" => "93c5d8d878431966a0ea72cb3863e0dd077c054b664890e6e0cd7181cd8c7743",
         "filename" => "appsignal-x86_64-darwin-all-dynamic.tar.gz"
       }
     },
     "universal-darwin" => {
       "static" => {
-        "checksum" => "240c2bf0eeaefb6d1f2e2b9ca59e6cbbfd4cd4a37abd7317c56497d60d72cb14",
+        "checksum" => "ac8ea052e6263e1944d3ef864564de822edcf6a9705580cf8cefc5094a15cb59",
         "filename" => "appsignal-x86_64-darwin-all-static.tar.gz"
       },
       "dynamic" => {
-        "checksum" => "f195267be8f53615ef1d3288bac4d14a713615c92fbd22ea8b50e0f4c12ad827",
+        "checksum" => "93c5d8d878431966a0ea72cb3863e0dd077c054b664890e6e0cd7181cd8c7743",
         "filename" => "appsignal-x86_64-darwin-all-dynamic.tar.gz"
       }
     },
     "aarch64-darwin" => {
       "static" => {
-        "checksum" => "520942a499289859187bc9b5bb1fc40b1594c4012c626338624ffb2f88a743a6",
+        "checksum" => "f29c12c3138fe4e283f9d937b0aadc2a059ebcb6209605c5f27620ed2a144051",
         "filename" => "appsignal-aarch64-darwin-all-static.tar.gz"
       },
       "dynamic" => {
-        "checksum" => "8bb456f51cbee39b6b758dd7e4d2dded63ed3fbdd51caa63a599fde3a31f4677",
+        "checksum" => "0dbcbbe06fd8596d3f769b9b065b6aac3dee011f45f1788de9f747d01139f667",
         "filename" => "appsignal-aarch64-darwin-all-dynamic.tar.gz"
       }
     },
     "arm64-darwin" => {
       "static" => {
-        "checksum" => "520942a499289859187bc9b5bb1fc40b1594c4012c626338624ffb2f88a743a6",
+        "checksum" => "f29c12c3138fe4e283f9d937b0aadc2a059ebcb6209605c5f27620ed2a144051",
         "filename" => "appsignal-aarch64-darwin-all-static.tar.gz"
       },
       "dynamic" => {
-        "checksum" => "8bb456f51cbee39b6b758dd7e4d2dded63ed3fbdd51caa63a599fde3a31f4677",
+        "checksum" => "0dbcbbe06fd8596d3f769b9b065b6aac3dee011f45f1788de9f747d01139f667",
         "filename" => "appsignal-aarch64-darwin-all-dynamic.tar.gz"
       }
     },
     "arm-darwin" => {
       "static" => {
-        "checksum" => "520942a499289859187bc9b5bb1fc40b1594c4012c626338624ffb2f88a743a6",
+        "checksum" => "f29c12c3138fe4e283f9d937b0aadc2a059ebcb6209605c5f27620ed2a144051",
         "filename" => "appsignal-aarch64-darwin-all-static.tar.gz"
       },
       "dynamic" => {
-        "checksum" => "8bb456f51cbee39b6b758dd7e4d2dded63ed3fbdd51caa63a599fde3a31f4677",
+        "checksum" => "0dbcbbe06fd8596d3f769b9b065b6aac3dee011f45f1788de9f747d01139f667",
         "filename" => "appsignal-aarch64-darwin-all-dynamic.tar.gz"
       }
     },
     "aarch64-linux" => {
       "static" => {
-        "checksum" => "3a80cff49dbb1b81e418511b39d3c52ce34483bcb48961d4c831a1ce723d034e",
+        "checksum" => "a28a2d5eec9d9786b2401f071a4e997288e86765a4a454a4ce554bd3f39fb968",
         "filename" => "appsignal-aarch64-linux-all-static.tar.gz"
       },
       "dynamic" => {
-        "checksum" => "92f97b8aa2e285c36fc0ceb9732929c692ff5cddc20be67f9adbba515a6e3abd",
+        "checksum" => "fb46ef27b07064a36657d4841f82d661d79d692f71cb1da07e6023d9137e3611",
         "filename" => "appsignal-aarch64-linux-all-dynamic.tar.gz"
       }
     },
     "i686-linux" => {
       "static" => {
-        "checksum" => "1a427f1d4de7fa53ed1fe08b941f8f9021f20fbd98c25b9f46a4e2470827c994",
+        "checksum" => "7550564462dc80783536ec3ed4085eb83f8dfbe781daf21426153495cc8edda0",
         "filename" => "appsignal-i686-linux-all-static.tar.gz"
       },
       "dynamic" => {
-        "checksum" => "6a1cf46b9783d7a335590e8534e9aacc7ea831e9a41278fab7392fb3b31dbd1e",
+        "checksum" => "5fb1901838d259ab6de868e79cc45bd3c37e005c5602f7d5da71ef43dda6c3f6",
         "filename" => "appsignal-i686-linux-all-dynamic.tar.gz"
       }
     },
     "x86-linux" => {
       "static" => {
-        "checksum" => "1a427f1d4de7fa53ed1fe08b941f8f9021f20fbd98c25b9f46a4e2470827c994",
+        "checksum" => "7550564462dc80783536ec3ed4085eb83f8dfbe781daf21426153495cc8edda0",
         "filename" => "appsignal-i686-linux-all-static.tar.gz"
       },
       "dynamic" => {
-        "checksum" => "6a1cf46b9783d7a335590e8534e9aacc7ea831e9a41278fab7392fb3b31dbd1e",
+        "checksum" => "5fb1901838d259ab6de868e79cc45bd3c37e005c5602f7d5da71ef43dda6c3f6",
         "filename" => "appsignal-i686-linux-all-dynamic.tar.gz"
       }
     },
     "x86_64-linux" => {
       "static" => {
-        "checksum" => "409f408e6bfac651e2321d9af88b1a986fc6cc6f75e6ab232a48e99f2b7d1f63",
+        "checksum" => "46c28116d6cc3029cd6e12ae283ed24ed69cb3c72bb0b9f760bf10db9c846809",
         "filename" => "appsignal-x86_64-linux-all-static.tar.gz"
       },
       "dynamic" => {
-        "checksum" => "1281bfe9133d1a0ede65bd55da31b828b9e3bc785edfcd9d1a2bc1166c1fe948",
+        "checksum" => "3e709a5c7de33547df4a7912e0e4b2e8f5d1f31ffce796cd1c65d569331352c3",
         "filename" => "appsignal-x86_64-linux-all-dynamic.tar.gz"
       }
     },
     "x86_64-linux-musl" => {
       "static" => {
-        "checksum" => "d4f67eff05d93f1ce2117c16c70f8290d6c032bf4ae047c49bf0ef2be41299e4",
+        "checksum" => "8345d4f2e6e623a55fb203d7b84b66d6edba04c95de9bd18fb041838d612d2b6",
         "filename" => "appsignal-x86_64-linux-musl-all-static.tar.gz"
       },
       "dynamic" => {
-        "checksum" => "a0e1aa0c23abd468e9acb98f06b115f073e502efa1ba17e80645bf757017e772",
+        "checksum" => "407a9101740f716cde79564577e13456fbf1b4c60bcda8fd9f2e1b36aea9d8cb",
         "filename" => "appsignal-x86_64-linux-musl-all-dynamic.tar.gz"
       }
     },
     "aarch64-linux-musl" => {
       "static" => {
-        "checksum" => "08d2b39f16a87090e14ef187ce1f327768fee448fb14837421cddc92fa2b18b7",
+        "checksum" => "0a5759c3cd1e0e52646373d7d0d0d4b98a98fc58f4d84840dc0f0f305bae194d",
         "filename" => "appsignal-aarch64-linux-musl-all-static.tar.gz"
       },
       "dynamic" => {
-        "checksum" => "4f49452696608e4b16f61c7764c61896a2f6193d54846c46ddd6822fb9778e4d",
+        "checksum" => "7e1e81ec585177f424d9f469d5ca87f9cd8ff4951ee90e5800b593e0fe247247",
         "filename" => "appsignal-aarch64-linux-musl-all-dynamic.tar.gz"
       }
     },
     "x86_64-freebsd" => {
       "static" => {
-        "checksum" => "db678f4a4a6de4f98b59c163e01ea6f423a55237ac683f43ecfa6df3a724518e",
+        "checksum" => "85eb3d3b09959bd1d5ae4b08bada0a06016291c1c90cdf49c1669406eaacbe4f",
         "filename" => "appsignal-x86_64-freebsd-all-static.tar.gz"
       },
       "dynamic" => {
-        "checksum" => "fbcb5a8383594c6c6102162997f616be5079e453bbbcd635c4ade240fb3728d1",
+        "checksum" => "b036e8095bdd37750fe9936aa2964b280d6683760e5b392ae32d558475714b41",
         "filename" => "appsignal-x86_64-freebsd-all-dynamic.tar.gz"
       }
     },
     "amd64-freebsd" => {
       "static" => {
-        "checksum" => "db678f4a4a6de4f98b59c163e01ea6f423a55237ac683f43ecfa6df3a724518e",
+        "checksum" => "85eb3d3b09959bd1d5ae4b08bada0a06016291c1c90cdf49c1669406eaacbe4f",
         "filename" => "appsignal-x86_64-freebsd-all-static.tar.gz"
       },
       "dynamic" => {
-        "checksum" => "fbcb5a8383594c6c6102162997f616be5079e453bbbcd635c4ade240fb3728d1",
+        "checksum" => "b036e8095bdd37750fe9936aa2964b280d6683760e5b392ae32d558475714b41",
         "filename" => "appsignal-x86_64-freebsd-all-dynamic.tar.gz"
       }
     }
