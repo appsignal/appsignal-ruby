@@ -4,7 +4,10 @@ module Appsignal
   module Integrations
     # @!visibility private
     module RedisClientIntegration
-      def write(command)
+      # redis-client 0.32 and newer pass a deadline as the second argument,
+      # older versions only the command. Accept both and pass along whatever
+      # the driver received.
+      def write(command, *args)
         sanitized_command =
           if command[0] == :eval
             "#{command[1]}#{" ?" * (command.size - 3)}"
