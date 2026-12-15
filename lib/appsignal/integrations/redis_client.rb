@@ -4,7 +4,10 @@ module Appsignal
   module Integrations
     # @!visibility private
     module RedisClientIntegration
-      def write(command)
+      # redis-client 0.32 calls `write(command, deadline)`. Older versions
+      # call `write(command)`. `super` forwards whichever was received, so
+      # a one-argument connection is not given a deadline it does not take.
+      def write(command, *)
         sanitized_command =
           if command[0] == :eval
             "#{command[1]}#{" ?" * (command.size - 3)}"

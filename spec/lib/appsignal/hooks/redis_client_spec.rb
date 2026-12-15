@@ -54,7 +54,9 @@ describe Appsignal::Hooks::RedisClientHook do
                 # create a real connection, the test won't fail if the method definition
                 # is changed.
                 method = RedisClient::RubyConnection.instance_method(:write)
-                expect(method.arity).to eql(1)
+                # redis-client 0.32 added an optional deadline, arity -2.
+                # Older releases only take the command, arity 1.
+                expect([1, -2]).to include(method.arity)
               end
             end
 
@@ -69,7 +71,7 @@ describe Appsignal::Hooks::RedisClientHook do
                     @config = config
                   end
 
-                  def write(_commands)
+                  def write(_commands, *)
                     "stub_write"
                   end
                 end)
@@ -82,6 +84,23 @@ describe Appsignal::Hooks::RedisClientHook do
               describe "a redis call" do
                 def perform
                   RedisClient::RubyConnection.new(client_config).write([:get, "key"])
+                end
+
+                # redis-client 0.32 passes a deadline. The wrapper has to
+                # accept it or Sidekiq raises ArgumentError on startup.
+                it "accepts a deadline argument", :agent_mode do
+                  start_agent
+                  transaction = http_request_transaction
+                  set_current_transaction(transaction)
+                  connection = RedisClient::RubyConnection.new(client_config)
+
+                  expect(connection.write([:get, "key"], 1.5)).to eql("stub_write")
+
+                  expect(transaction).to include_event(
+                    "name" => "query.redis",
+                    "body" => "get ?",
+                    "title" => "stub_id"
+                  )
                 end
 
                 it "in agent mode", :agent_mode do
@@ -198,7 +217,9 @@ describe Appsignal::Hooks::RedisClientHook do
                   # create a real connection, the test won't fail if the method definition
                   # is changed.
                   method = RedisClient::HiredisConnection.instance_method(:write)
-                  expect(method.arity).to eql(1)
+                  # redis-client 0.32 added an optional deadline, arity -2.
+                  # Older releases only take the command, arity 1.
+                  expect([1, -2]).to include(method.arity)
                 end
               end
 
@@ -213,7 +234,7 @@ describe Appsignal::Hooks::RedisClientHook do
                       @config = config
                     end
 
-                    def write(_commands)
+                    def write(_commands, *)
                       "stub_write"
                     end
                   end)
