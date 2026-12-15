@@ -299,6 +299,40 @@ describe Appsignal::Hooks::RedisClientHook do
                   end
                 end
 
+                describe "a redis call with a deadline" do
+                  before do
+                    # hiredis-client 0.32 and newer pass a deadline to the driver.
+                    stub_const("RedisClient::HiredisConnection", Class.new do
+                      attr_reader :deadline
+
+                      def initialize(config)
+                        @config = config
+                      end
+
+                      def write(_commands, deadline = nil)
+                        @deadline = deadline
+                        "stub_write"
+                      end
+                    end)
+                    Appsignal::Hooks::RedisClientHook.new.install
+                  end
+
+                  it "passes the deadline to the driver", :agent_mode do
+                    start_agent
+                    transaction = http_request_transaction
+                    set_current_transaction(transaction)
+                    connection = RedisClient::HiredisConnection.new(client_config)
+                    expect(connection.write([:get, "key"], 1.5)).to eql("stub_write")
+                    expect(connection.deadline).to eql(1.5)
+
+                    expect(transaction).to include_event(
+                      "name" => "query.redis",
+                      "body" => "get ?",
+                      "title" => "stub_id"
+                    )
+                  end
+                end
+
                 describe "a redis script call" do
                   let(:script) { "return redis.call('set',KEYS[1],ARGV[1])" }
 
