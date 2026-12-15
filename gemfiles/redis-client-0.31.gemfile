@@ -1,0 +1,8 @@
+source "https://rubygems.org"
+
+gem "hiredis-client", "< 0.32"
+gem "ostruct"
+gem "redis", "~> 5.0"
+gem "redis-client", "< 0.32"
+
+gemspec :path => "../"
