@@ -14,7 +14,7 @@ module Appsignal
     class ExtensionBackend < BaseBackend
       # rubocop:disable Layout/LineLength
       BACKTRACE_REGEX =
-        %r{(?<gem>[\w.-]+ \(.+\) )?(?<path>:?/?\w+?.+?):(?<line>:?\d+)(?::in `(?<method>.+)')?$}.freeze
+        %r{(?<gem>[\w.-]+ \([^)]+\) )?(?<path>:?/?\w+?.+?):(?<line>:?\d+)(?::in `(?<method>.+)')?$}.freeze
       # rubocop:enable Layout/LineLength
 
       # @!visibility private
