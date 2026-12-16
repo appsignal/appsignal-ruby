@@ -1,5 +1,65 @@
 # AppSignal for Ruby gem Changelog
 
+## 5.0.8
+
+_Published on 2026-12-16._
+
+### Added
+
+- Report the AppSignal for Ruby version to AppSignal when running in collector mode. (patch [971f8cd5](https://github.com/appsignal/appsignal-ruby/commit/971f8cd51c204b8a80bc912ca973b3730dfcd579))
+
+### Fixed
+
+- Improve JSON generation resiliency
+
+  Adds failsafe in multiple scenarios:
+
+  * Nested structures with more than 100 levels would crash.  We now limit the
+    depth level to 100 and set the content of the last level to the string
+    `"[MAX DEPTH REACHED]”`.  We log an error when this happens.
+  * Objects that do not answer to to_s would crash.  Now, a default string is
+    placed in its place `"[UNSERIALIZABLE VALUE]"`.  We log an error when this
+    happens.
+  * Binary strings are converted to UTF-8, invalid bytes are replaced with `�`.
+  * The presence of consts `Float::NAN`, `Float::INFINITY` would crash.  We now
+    convert them to the strings `"NaN"`, `"Infinity"` and `"-Infinity"`.
+
+  Unknown crash causes are now logged.
+
+  (patch [97c26e14](https://github.com/appsignal/appsignal-ruby/commit/97c26e14ccfb819394d1f62df9a924d9143cd1ce))
+- Fix different requests on the same thread from being reported as one.  When
+  processing a new request, the Rack integration (used by the Rails, Hanami,
+  Padrino and Sinatra integrations) would reuse an existing transaction, left-over by the previous request.
+  Now, new requests close the existing transaction and start a new one.
+
+  (patch [16f753ee](https://github.com/appsignal/appsignal-ruby/commit/16f753ee588dc6f9dbe400fc0707301d0c70fae0))
+- Fix different Rake tasks, running on the same thread, from not being reported.
+  The Rake integration wasn't instrumenting the task's block which causes errors
+  reported with `Appsignal.report_error` to not be sent.  This happened after a
+  Rake task that raised an error, and after every Rake task when the
+  `enable_rake_performance_instrumentation` option is enabled.
+  Now, the errors are reported when the task ends.
+
+  (patch [16f753ee](https://github.com/appsignal/appsignal-ruby/commit/16f753ee588dc6f9dbe400fc0707301d0c70fae0))
+- Fix `Appsignal::Logger` raising a `NoMethodError` when logging an exception that has no backtrace, such as one that was never raised. (patch [99e8dada](https://github.com/appsignal/appsignal-ruby/commit/99e8dada24f05b80562e336aced78943c2f7874d))
+- In collector mode, ignore a custom metric whose name OpenTelemetry does not
+  accept, such as a name with spaces or non-ASCII characters, instead of raising
+  an error in the application.  Agent mode already ignores these names silently.
+
+  (patch [44417b48](https://github.com/appsignal/appsignal-ruby/commit/44417b48b137bac08f457aaabe8b5add01ef69a9))
+- Fix reporting strings that are not valid UTF-8.  In collector mode, a batch of
+  traces, metrics or logs that contains said string prevented the batch from being
+  sent.  In agent mode, a request header name or an error backtrace that contains
+  said string would raise an error in the application.
+
+  Now, string bytes that are not valid UTF-8 are replaced with `�`, and strings in
+  another encoding are converted to UTF-8, thus preventing the data loss and the
+  error raising mentioned above.
+
+  (patch [815cae65](https://github.com/appsignal/appsignal-ruby/commit/815cae65802b2450fba69d62d476308ffd25dc8a))
+- Prevent host-metrics collection leaking error output in AppSignal agent logs in Alpine-based containers. (patch [6b8a290e](https://github.com/appsignal/appsignal-ruby/commit/6b8a290e1a46deb6f7f5006189d40cdd4a34068a))
+- Fix an `ArgumentError` for every Redis command when using redis-client 0.32 or newer. redis-client 0.32 calls the connection's `write` method with a deadline as well as the command, which the redis-client integration did not accept. This stopped Sidekiq from starting. (patch [a7f6169f](https://github.com/appsignal/appsignal-ruby/commit/a7f6169f977338b5b9e4469470ca41cb0e2265e7))
+
 ## 3.13.3
 
 _Published on 2026-11-12._

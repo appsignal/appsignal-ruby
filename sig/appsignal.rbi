@@ -8,7 +8,7 @@
 module Appsignal
   extend Appsignal::Helpers::Metrics
   extend Appsignal::Helpers::Instrumentation
-  VERSION = T.let("5.0.7", T.untyped)
+  VERSION = T.let("5.0.8", T.untyped)
 
   class << self
     # The loaded AppSignal configuration.
