@@ -228,7 +228,12 @@ describe Appsignal::Probes do
       # unrelated background threads starting or stopping mid-example.
       Appsignal::Probes.start
       second_thread = Appsignal::Probes.instance_variable_get(:@thread)
-      first_thread.join # Wait for the killed old thread to finish exiting
+      # Wait for the killed old thread to finish exiting. Use a timeout so a
+      # thread that never exits fails the example instead of hanging the
+      # test suite, and print where it got stuck.
+      expect(first_thread.join(5)).to be_truthy,
+        "Old probes thread did not exit: #{first_thread.status.inspect}\n" \
+          "#{first_thread.backtrace&.join("\n")}"
 
       expect(second_thread).not_to be(first_thread)
       expect(first_thread).not_to be_alive
