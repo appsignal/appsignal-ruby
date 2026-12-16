@@ -89,7 +89,11 @@ module Appsignal
         raise NotImplementedError
       end
 
-      def set_error(_class_name, _message, _backtrace, _causes, _root_cause_missing)
+      # `wrapped_by` is the class name of the error this one was unwrapped
+      # from, if any.
+      def set_error( # rubocop:disable Metrics/ParameterLists
+        _class_name, _message, _backtrace, _causes, _root_cause_missing, _wrapped_by = nil
+      )
         raise NotImplementedError
       end
 

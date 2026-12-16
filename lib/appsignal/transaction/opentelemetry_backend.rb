@@ -362,7 +362,7 @@ module Appsignal
       # match the processor's `ErrorSubCause`. Separate cause events would each
       # become their own incident. Each cause carries only the part of its
       # backtrace that is not shared (see `trim_shared_tail`).
-      def set_error(class_name, message, backtrace, causes, _root_cause_missing)
+      def set_error(class_name, message, backtrace, causes, _root_cause_missing, wrapped_by = nil) # rubocop:disable Metrics/ParameterLists
         @error_set = true
         span = current_span
         error_lines = Array(backtrace)
@@ -373,6 +373,7 @@ module Appsignal
           "exception.stacktrace" => error_lines.join("\n"),
           "appsignal.alert_this_error" => true
         }
+        attributes["appsignal.wrapped_by"] = wrapped_by if wrapped_by
 
         unless causes.empty?
           attributes["appsignal.error_causes"] = Appsignal::Utils::JSON.generate(

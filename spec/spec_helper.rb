@@ -137,6 +137,7 @@ RSpec.configure do |config|
     Appsignal::CheckIn.clear!
     Appsignal::Transaction.after_create.clear
     Appsignal::Transaction.before_complete.clear
+    Appsignal::Transaction.wrapper_exceptions.clear
 
     clear_current_transaction!
     stop_minutely_probes
