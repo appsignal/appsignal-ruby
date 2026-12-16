@@ -224,6 +224,25 @@ describe Appsignal::Transaction::ExtensionBackend do
       expect(projected.first[:first_line]["line"]).to eq(10)
     end
 
+    it "parses the gem of a platform-specific gem line" do
+      causes = [{
+        :name => "ArgumentError",
+        :message => "bad arg",
+        :backtrace => [
+          "appsignal-4.8.5 (java) lib/appsignal/hooks/" \
+            "active_support_notifications.rb:18:in `instrument'"
+        ]
+      }]
+      first_line = backend.send(:error_causes_sample_data, causes, false).first[:first_line]
+
+      expect(first_line).to include(
+        "gem" => "appsignal-4.8.5 (java)",
+        "path" => "lib/appsignal/hooks/active_support_notifications.rb",
+        "line" => 18,
+        "method" => "instrument"
+      )
+    end
+
     it "marks the last cause as not the root cause when the chain was truncated" do
       causes = [{ :name => "E", :message => "m", :backtrace => ["/app/x.rb:1:in `y'"] }]
 
