@@ -327,6 +327,10 @@ matrix:
     - gem: "webmachine2"
     - gem: "redis-4"
     - gem: "redis-5"
+    - gem: "redis-client-0.31"
+      only:
+        ruby:
+          - "4.0.9"
     - gem: "sidekiq-7"
       only:
         ruby:

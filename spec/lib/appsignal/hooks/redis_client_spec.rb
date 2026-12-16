@@ -1,6 +1,14 @@
 describe Appsignal::Hooks::RedisClientHook do
   let(:options) { {} }
 
+  # Our integration is prepended once the hooks are installed, so skip past
+  # it to check the driver's own `write` method.
+  def driver_write_method(klass)
+    method = klass.instance_method(:write)
+    method = method.super_method until method.owner == klass
+    method
+  end
+
   if DependencyHelper.redis_client_present?
     context "with redis-client" do
       context "with instrumentation enabled" do
@@ -53,8 +61,11 @@ describe Appsignal::Hooks::RedisClientHook do
                 # Since we stub the driver class below, to make sure that we don't
                 # create a real connection, the test won't fail if the method definition
                 # is changed.
-                method = RedisClient::RubyConnection.instance_method(:write)
-                expect(method.arity).to eql(1)
+                # The integration reads the command from the first argument and passes
+                # on any other arguments, like the deadline of redis-client 0.32 and newer.
+                method = driver_write_method(RedisClient::RubyConnection)
+                # `:req` is the type of the first parameter: a required positional argument.
+                expect(method.parameters.first&.first).to eql(:req)
               end
             end
 
@@ -118,6 +129,40 @@ describe Appsignal::Hooks::RedisClientHook do
                   # The index of the database the connection is on, as a String.
                   expect(span.attributes["db.namespace"]).to eq("0")
                   expect(span.attributes).not_to have_key("db.query.text")
+                end
+              end
+
+              describe "a redis call with a deadline" do
+                before do
+                  # redis-client 0.32 and newer pass a deadline to the driver.
+                  stub_const("RedisClient::RubyConnection", Class.new do
+                    attr_reader :deadline
+
+                    def initialize(config)
+                      @config = config
+                    end
+
+                    def write(_commands, deadline = nil)
+                      @deadline = deadline
+                      "stub_write"
+                    end
+                  end)
+                  Appsignal::Hooks::RedisClientHook.new.install
+                end
+
+                it "passes the deadline to the driver", :agent_mode do
+                  start_agent
+                  transaction = http_request_transaction
+                  set_current_transaction(transaction)
+                  connection = RedisClient::RubyConnection.new(client_config)
+                  expect(connection.write([:get, "key"], 1.5)).to eql("stub_write")
+                  expect(connection.deadline).to eql(1.5)
+
+                  expect(transaction).to include_event(
+                    "name" => "query.redis",
+                    "body" => "get ?",
+                    "title" => "stub_id"
+                  )
                 end
               end
 
@@ -197,8 +242,11 @@ describe Appsignal::Hooks::RedisClientHook do
                   # Since we stub the driver class below, to make sure that we don't
                   # create a real connection, the test won't fail if the method definition
                   # is changed.
-                  method = RedisClient::HiredisConnection.instance_method(:write)
-                  expect(method.arity).to eql(1)
+                  # The integration reads the command from the first argument and passes
+                  # on any other arguments, like the deadline of hiredis-client 0.32 and newer.
+                  method = driver_write_method(RedisClient::HiredisConnection)
+                  # `:req` is the type of the first parameter: a required positional argument.
+                  expect(method.parameters.first&.first).to eql(:req)
                 end
               end
 
@@ -260,6 +308,40 @@ describe Appsignal::Hooks::RedisClientHook do
                     # The index of the database the connection is on, as a String.
                     expect(span.attributes["db.namespace"]).to eq("0")
                     expect(span.attributes).not_to have_key("db.query.text")
+                  end
+                end
+
+                describe "a redis call with a deadline" do
+                  before do
+                    # hiredis-client 0.32 and newer pass a deadline to the driver.
+                    stub_const("RedisClient::HiredisConnection", Class.new do
+                      attr_reader :deadline
+
+                      def initialize(config)
+                        @config = config
+                      end
+
+                      def write(_commands, deadline = nil)
+                        @deadline = deadline
+                        "stub_write"
+                      end
+                    end)
+                    Appsignal::Hooks::RedisClientHook.new.install
+                  end
+
+                  it "passes the deadline to the driver", :agent_mode do
+                    start_agent
+                    transaction = http_request_transaction
+                    set_current_transaction(transaction)
+                    connection = RedisClient::HiredisConnection.new(client_config)
+                    expect(connection.write([:get, "key"], 1.5)).to eql("stub_write")
+                    expect(connection.deadline).to eql(1.5)
+
+                    expect(transaction).to include_event(
+                      "name" => "query.redis",
+                      "body" => "get ?",
+                      "title" => "stub_id"
+                    )
                   end
                 end
 
