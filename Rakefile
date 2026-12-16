@@ -22,6 +22,38 @@ VERSION_MANAGERS = {
 
 SPEC_COVERAGE_AUDIT_JOB_NAME = "Spec coverage audit"
 
+# Steps shared by every job. Reusing the same objects makes `YAML.dump`
+# write YAML aliases instead of repeating the steps in every job, which
+# keeps the workflow file under GitHub's 500 KB workflow file size limit.
+CHECKOUT_STEP = {
+  "name" => "Check out repository",
+  "uses" => "actions/checkout@v4"
+}.freeze
+EXTENSION_STEPS = [
+  {
+    "name" => "Install gem extension",
+    "run" => "./script/bundler_wrapper exec rake extension:install"
+  },
+  {
+    "name" => "Print extension install report",
+    "run" => "[ -e ext/install.report ] && cat ext/install.report || echo 'No ext/install.report file found'" # rubocop:disable Layout/LineLength
+  },
+  {
+    "name" => "Print Makefile log file",
+    "run" => "[ -f ext/mkmf.log ] && cat ext/mkmf.log || echo 'No ext/mkmf.log file found'"
+  }
+].freeze
+INSTALL_RUBY_STEPS = Hash.new do |steps, ruby_version|
+  steps[ruby_version] = {
+    "name" => "Install Ruby",
+    "uses" => "ruby/setup-ruby@v1",
+    "with" => {
+      "ruby-version" => ruby_version,
+      "bundler-cache" => true
+    }
+  }
+end
+
 def build_job(ruby_version, ruby_gem: nil, runs_on: DEFAULT_RUNS_ON)
   name = "Ruby #{ruby_version}"
   name = "#{name} - #{ruby_gem}" if ruby_gem
@@ -30,32 +62,7 @@ def build_job(ruby_version, ruby_gem: nil, runs_on: DEFAULT_RUNS_ON)
     "name" => name,
     "needs" => "validation",
     "runs-on" => runs_on,
-    "steps" => [
-      {
-        "name" => "Check out repository",
-        "uses" => "actions/checkout@v4"
-      },
-      {
-        "name" => "Install Ruby",
-        "uses" => "ruby/setup-ruby@v1",
-        "with" => {
-          "ruby-version" => ruby_version,
-          "bundler-cache" => true
-        }
-      },
-      {
-        "name" => "Install gem extension",
-        "run" => "./script/bundler_wrapper exec rake extension:install"
-      },
-      {
-        "name" => "Print extension install report",
-        "run" => "[ -e ext/install.report ] && cat ext/install.report || echo 'No ext/install.report file found'" # rubocop:disable Layout/LineLength
-      },
-      {
-        "name" => "Print Makefile log file",
-        "run" => "[ -f ext/mkmf.log ] && cat ext/mkmf.log || echo 'No ext/mkmf.log file found'"
-      }
-    ]
+    "steps" => [CHECKOUT_STEP, INSTALL_RUBY_STEPS[ruby_version], *EXTENSION_STEPS]
   }
 end
 
