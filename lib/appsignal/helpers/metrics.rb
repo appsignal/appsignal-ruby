@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "appsignal/metrics/name"
+
 module Appsignal
   module Helpers
     module Metrics
@@ -16,8 +18,11 @@ module Appsignal
       # @see https://docs.appsignal.com/metrics/custom.html
       #   Metrics documentation
       def set_gauge(name, value, tags = {})
+        name = Appsignal::Metrics::Name.convert(name)
+        return unless name
+
         Appsignal::Backends.metrics.set_gauge(
-          Appsignal::Utils::UTF8.encode(name),
+          name,
           value,
           Appsignal::Utils::UTF8.encode_hash(tags)
         )
@@ -36,8 +41,11 @@ module Appsignal
       # @see https://docs.appsignal.com/metrics/custom.html
       #   Metrics documentation
       def increment_counter(name, value = 1.0, tags = {})
+        name = Appsignal::Metrics::Name.convert(name)
+        return unless name
+
         Appsignal::Backends.metrics.increment_counter(
-          Appsignal::Utils::UTF8.encode(name),
+          name,
           value,
           Appsignal::Utils::UTF8.encode_hash(tags)
         )
@@ -56,8 +64,11 @@ module Appsignal
       # @see https://docs.appsignal.com/metrics/custom.html
       #   Metrics documentation
       def add_distribution_value(name, value, tags = {})
+        name = Appsignal::Metrics::Name.convert(name)
+        return unless name
+
         Appsignal::Backends.metrics.add_distribution_value(
-          Appsignal::Utils::UTF8.encode(name),
+          name,
           value,
           Appsignal::Utils::UTF8.encode_hash(tags)
         )

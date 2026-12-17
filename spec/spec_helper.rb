@@ -135,6 +135,7 @@ RSpec.configure do |config|
     Appsignal::Testing.clear!
     Appsignal::Loaders.clear!
     Appsignal::CheckIn.clear!
+    Appsignal::Metrics::Name.clear!
     Appsignal::Transaction.after_create.clear
     Appsignal::Transaction.before_complete.clear
 

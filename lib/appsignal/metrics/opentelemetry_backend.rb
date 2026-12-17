@@ -66,7 +66,9 @@ module Appsignal
         # make the SDK log a duplicate-registration warning).
         #
         # Returns nil when OpenTelemetry rejects the metric name for any
-        # reason, e.g. non-ASCII characters or a leading digit.
+        # reason, e.g. non-ASCII characters or a leading digit. The SDK
+        # raises an `ArgumentError` or an `EncodingError` instead of an
+        # `InstrumentNameError` for a name that is not valid UTF-8.
         def instrument(kind, name)
           name = name.to_s
           MUTEX.synchronize do
@@ -79,7 +81,7 @@ module Appsignal
               (@histograms ||= {})[name] ||= meter.create_histogram(name)
             end
           end
-        rescue ::OpenTelemetry::Metrics::Meter::InstrumentNameError
+        rescue ::OpenTelemetry::Metrics::Meter::InstrumentNameError, ArgumentError, EncodingError
           nil
         end
 

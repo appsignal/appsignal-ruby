@@ -54,6 +54,14 @@ module Appsignal
     end
   end
 
+  module Metrics
+    module Name
+      def self.clear!
+        MUTEX.synchronize { WARNED.clear }
+      end
+    end
+  end
+
   module Testing
     class << self
       def store
