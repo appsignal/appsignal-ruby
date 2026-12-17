@@ -62,6 +62,8 @@ def build_job(ruby_version, ruby_gem: nil, runs_on: DEFAULT_RUNS_ON)
     "name" => name,
     "needs" => "validation",
     "runs-on" => runs_on,
+    # Fail a stuck job instead of letting it run for GitHub's six hour default
+    "timeout-minutes" => 30,
     "steps" => [CHECKOUT_STEP, INSTALL_RUBY_STEPS[ruby_version], *EXTENSION_STEPS]
   }
 end
@@ -129,9 +131,16 @@ def spec_coverage_audit_job
             | select(.status != "completed")
             | .name'
           while :; do
-            pending=$(gh api --paginate "$jobs?per_page=100" --jq "$filter" | wc -l)
-            if [ "$pending" -eq 0 ]; then break; fi
-            echo "Waiting for $pending jobs."
+            # On an API error gh prints the error response to STDOUT, so only
+            # count the output when the request succeeded. A smaller page
+            # size avoids the API timing out on runs with many jobs.
+            if ! pending=$(gh api --paginate "$jobs?per_page=30" --jq "$filter"); then
+              echo "Failed to fetch the jobs of this run. Retrying."
+            elif [ -z "$pending" ]; then
+              break
+            else
+              echo "Waiting for $(echo "$pending" | wc -l) jobs."
+            fi
             sleep 60
           done
         SHELL
