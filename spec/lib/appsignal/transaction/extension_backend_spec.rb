@@ -259,6 +259,40 @@ describe Appsignal::Transaction::ExtensionBackend do
       )
     end
 
+    it "parses an eval line as the location of the eval" do
+      causes = [{
+        :name => "ArgumentError",
+        :message => "bad arg",
+        :backtrace => [
+          "(eval at #{Appsignal.config.root_path}/app/models/user.rb:12):1:in 'User#full_name'"
+        ]
+      }]
+      first_line = backend.send(:error_causes_sample_data, causes, false).first[:first_line]
+
+      expect(first_line).to include(
+        "gem" => nil,
+        "path" => "app/models/user.rb",
+        "line" => 12,
+        "method" => "User#full_name"
+      )
+    end
+
+    it "parses an eval line without a location" do
+      causes = [{
+        :name => "ArgumentError",
+        :message => "bad arg",
+        :backtrace => ["(eval):1:in `full_name'"]
+      }]
+      first_line = backend.send(:error_causes_sample_data, causes, false).first[:first_line]
+
+      expect(first_line).to include(
+        "gem" => nil,
+        "path" => "(eval)",
+        "line" => 1,
+        "method" => "full_name"
+      )
+    end
+
     it "marks the last cause as not the root cause when the chain was truncated" do
       causes = [{ :name => "E", :message => "m", :backtrace => ["/app/x.rb:1:in `y'"] }]
 
