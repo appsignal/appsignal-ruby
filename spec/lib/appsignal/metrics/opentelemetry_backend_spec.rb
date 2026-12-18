@@ -139,6 +139,16 @@ describe Appsignal::Metrics::OpenTelemetryBackend, :if => DependencyHelper.opent
 
         expect(collect_snapshots).to be_empty
       end
+
+      it "rejects the #{helper} metric with a name that is not valid UTF-8" do
+        invalid = "caf\xE9".dup.force_encoding(Encoding::UTF_8)
+        utf16 = "counter".encode(Encoding::UTF_16LE)
+
+        expect { described_class.public_send(helper, invalid, 1, {}) }.not_to raise_error
+        expect { described_class.public_send(helper, utf16, 1, {}) }.not_to raise_error
+
+        expect(collect_snapshots).to be_empty
+      end
     end
   end
 

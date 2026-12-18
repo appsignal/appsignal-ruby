@@ -3417,17 +3417,147 @@ describe Appsignal do
       end
     end
 
-    describe "with a name OpenTelemetry does not accept" do
-      it_in_both_modes "does not raise for .set_gauge" do
-        expect { Appsignal.set_gauge("my metric", 1) }.to_not raise_error
+    describe "with a name outside AppSignal's naming rules" do
+      def naming_rules_warning(name)
+        "The metric name #{name.inspect} does not follow AppSignal's metric naming " \
+          "rules, and may not be stored. Metric names are up to 240 lowercase letters, " \
+          "digits, dots and underscores, starting with a letter. See " \
+          "https://docs.appsignal.com/metrics/custom.html#metric-naming"
       end
 
-      it_in_both_modes "does not raise for .increment_counter" do
-        expect { Appsignal.increment_counter("my metric", 1) }.to_not raise_error
+      def expect_warned_once(logs, name)
+        expect(logs).to contains_log(:warn, naming_rules_warning(name))
+        expect(logs.scan("The metric name #{name.inspect}").length).to eq(1)
       end
 
-      it_in_both_modes "does not raise for .add_distribution_value" do
-        expect { Appsignal.add_distribution_value("my metric", 1) }.to_not raise_error
+      [:set_gauge, :increment_counter, :add_distribution_value].each do |helper|
+        describe ".#{helper}" do
+          it "in agent mode", :agent_mode do
+            start_agent
+            expect(Appsignal::Extension).to receive(helper)
+              .with("Checkout Metric", 1.0, Appsignal::Extension.data_map_new).twice
+            logs = capture_logs do
+              2.times { Appsignal.public_send(helper, "Checkout Metric", 1) }
+            end
+
+            expect_warned_once(logs, "Checkout Metric")
+          end
+
+          it "in collector mode", :collector_mode do
+            start_collector_agent
+            logs = capture_logs do
+              2.times { Appsignal.public_send(helper, "CheckoutMetric", 1) }
+            end
+
+            expect_warned_once(logs, "CheckoutMetric")
+            expect(metric_snapshot("CheckoutMetric").data_points).not_to be_empty
+          end
+
+          it "with a name OpenTelemetry does not accept in collector mode", :collector_mode do
+            start_collector_agent
+            logs = capture_logs do
+              expect do
+                2.times { Appsignal.public_send(helper, "Checkout Metric", 1) }
+              end.not_to raise_error
+            end
+
+            expect_warned_once(logs, "Checkout Metric")
+            expect(metric_snapshots).to be_empty
+          end
+        end
+      end
+
+      describe "given as a symbol" do
+        it "in agent mode", :agent_mode do
+          start_agent
+          expect(Appsignal::Extension).to receive(:increment_counter)
+            .with("CheckoutCounter", 1.0, Appsignal::Extension.data_map_new)
+          logs = capture_logs { Appsignal.increment_counter(:CheckoutCounter) }
+
+          expect_warned_once(logs, "CheckoutCounter")
+        end
+
+        it "in collector mode", :collector_mode do
+          start_collector_agent
+          logs = capture_logs { Appsignal.increment_counter(:CheckoutCounter) }
+
+          expect_warned_once(logs, "CheckoutCounter")
+          expect(metric_snapshot("CheckoutCounter").data_points.first.value).to eq(1.0)
+        end
+      end
+    end
+
+    describe "with a name inside AppSignal's naming rules" do
+      it_in_both_modes "does not log a warning" do
+        logs = capture_logs do
+          Appsignal.set_gauge("checkout.gauge_1", 1)
+          Appsignal.increment_counter(:checkout_counter)
+          Appsignal.add_distribution_value("c#{"a" * 239}", 1)
+        end
+
+        expect(logs).not_to include("The metric name")
+      end
+    end
+
+    describe "with a name that is not a string" do
+      let(:basic_object) { BasicObject.new }
+      let(:to_s_not_a_string) do
+        Class.new do
+          def to_s
+            nil
+          end
+
+          def inspect
+            "#<NotAString>"
+          end
+        end.new
+      end
+
+      def send_metrics
+        capture_logs do
+          expect do
+            2.times { Appsignal.set_gauge(basic_object, 1) }
+            Appsignal.increment_counter(to_s_not_a_string)
+            Appsignal.add_distribution_value(to_s_not_a_string, 1)
+            Appsignal.increment_counter(nil)
+            Appsignal.add_distribution_value(nil, 1)
+          end.not_to raise_error
+        end
+      end
+
+      def expect_not_a_string_warnings(logs)
+        expect(logs).to contains_log(
+          :warn,
+          /The metric name #<BasicObject:0x\h+> is not a string, so AppSignal drops its values\./
+        )
+        expect(logs).to contains_log(
+          :warn,
+          "The metric name #<NotAString> is not a string, so AppSignal drops its values."
+        )
+        expect(logs).to contains_log(
+          :warn,
+          "The metric name nil is not a string, so AppSignal drops its values."
+        )
+        expect(logs.scan("The metric name").length).to eq(3)
+      end
+
+      it "in agent mode", :agent_mode do
+        start_agent
+        expect(Appsignal::Extension).not_to receive(:set_gauge)
+        expect(Appsignal::Extension).not_to receive(:increment_counter)
+        expect(Appsignal::Extension).not_to receive(:add_distribution_value)
+
+        expect_not_a_string_warnings(send_metrics)
+      end
+
+      it "in collector mode", :collector_mode do
+        start_collector_agent
+        expect(Appsignal::Metrics::OpenTelemetryBackend).not_to receive(:set_gauge)
+        expect(Appsignal::Metrics::OpenTelemetryBackend).not_to receive(:increment_counter)
+        expect(Appsignal::Metrics::OpenTelemetryBackend).not_to receive(:add_distribution_value)
+
+        expect_not_a_string_warnings(send_metrics)
+        expect(metric_snapshots).to be_empty
       end
     end
 

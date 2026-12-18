@@ -2195,6 +2195,9 @@ module Appsignal
     def add_opentelemetry_attributes(attributes = {}); end
   end
 
+  module Metrics
+  end
+
   # Custom markers are used on AppSignal.com to indicate events in an
   # application, to give additional context on graph timelines.
   # 
@@ -3256,9 +3259,6 @@ module Appsignal
   class NotStartedError < Appsignal::InternalError
     sig { returns(String) }
     def message; end
-  end
-
-  module Metrics
   end
 end
 
