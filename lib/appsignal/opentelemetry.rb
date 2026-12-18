@@ -31,10 +31,11 @@ module Appsignal
       def configure(config)
         # The OTel Ruby SDK exposes no programmatic knob for the default
         # aggregation temporality; this env var is the only way to set
-        # it. We pick `:delta` to match the Python integration. (Note:
-        # the Ruby SDK keeps `UpDownCounter` cumulative regardless of
-        # this preference, per the OTel spec.)
-        ENV["OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE"] ||= "delta"
+        # it. AppSignal needs delta sums, so it is set unconditionally. Under
+        # this preference the OTel spec keeps up-down counters cumulative, and
+        # the SDK has no per-instrument-kind setting, so
+        # `add_delta_up_down_counter_views` makes them delta with views.
+        ENV["OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE"] = "delta"
 
         # With the metrics and logs SDK gems loaded, `SDK.configure` below
         # auto-installs a metrics reader and a log processor from these env vars,
@@ -81,8 +82,12 @@ module Appsignal
         # `MeterProvider#force_flush` actually triggers an export. The OTLP
         # exporter itself is also a MetricReader but its inherited
         # `force_flush` is a no-op.
-        ::OpenTelemetry.meter_provider =
+        meter_provider =
           ::OpenTelemetry::SDK::Metrics::MeterProvider.new(:resource => resource)
+        # Before the provider is made global: SDK versions before 0.24 only
+        # apply a view to instruments created after it was added.
+        add_delta_up_down_counter_views(meter_provider)
+        ::OpenTelemetry.meter_provider = meter_provider
         metrics_exporter = build_exporter(
           ::OpenTelemetry::Exporter::OTLP::Metrics::MetricsExporter,
           config,
@@ -423,6 +428,18 @@ module Appsignal
       # shape produced by ActiveJob's argument serializer.
       def otel_header_pairs?(value)
         value.is_a?(Array) && value.all? { |pair| pair.is_a?(Array) && pair.size == 2 }
+      end
+
+      def add_delta_up_down_counter_views(meter_provider)
+        [:up_down_counter, :observable_up_down_counter].each do |kind|
+          meter_provider.add_view(
+            "*",
+            :type => kind,
+            :aggregation => ::OpenTelemetry::SDK::Metrics::Aggregation::Sum.new(
+              :aggregation_temporality => :delta
+            )
+          )
+        end
       end
 
       # The optional OpenTelemetry gems, required lazily so users not in
