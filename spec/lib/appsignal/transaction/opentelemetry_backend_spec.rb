@@ -973,6 +973,20 @@ describe Appsignal::Transaction::OpenTelemetryBackend,
       expect(event.attributes["exception.stacktrace"]).to eq("line 1\nline 2")
     end
 
+    it "records the wrapper's class name on the exception event" do
+      backend = create_backend
+      backend.set_error("RuntimeError", "boom", ["line 1"], [], false, "WrapperError")
+
+      expect(exception_event(backend).attributes["appsignal.wrapped_by"]).to eq("WrapperError")
+    end
+
+    it "records no wrapper on the exception event when the error was not unwrapped" do
+      backend = create_backend
+      backend.set_error("RuntimeError", "boom", ["line 1"], [], false)
+
+      expect(exception_event(backend).attributes).to_not include("appsignal.wrapped_by")
+    end
+
     it "sets the span status to error" do
       backend = create_backend
       backend.set_error("RuntimeError", "boom", ["line 1"], [], false)

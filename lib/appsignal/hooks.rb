@@ -76,6 +76,7 @@ end
 
 require "appsignal/hooks/at_exit"
 require "appsignal/hooks/action_cable"
+require "appsignal/hooks/action_dispatch"
 require "appsignal/hooks/action_mailer"
 require "appsignal/hooks/active_job"
 require "appsignal/hooks/active_support_notifications"

@@ -40,6 +40,7 @@ module Appsignal
           Appsignal::Extension.start_transaction(transaction_id, namespace, 0) ||
           Appsignal::Extension::MockTransaction.new
         @breadcrumbs = []
+        @error_wrapped_by = nil
       end
       # rubocop:enable Metrics/ParameterLists, Lint/UnusedMethodArgument
 
@@ -125,6 +126,10 @@ module Appsignal
       # `data` is a raw Ruby Hash/Array; the C extension wants a `Data` object,
       # so serialize it here (mirrors how `set_error` serializes its backtrace).
       def set_sample_data(key, data)
+        if key == "tags" && @error_wrapped_by &&
+            !data.key?("wrapped_by") && !data.key?(:wrapped_by)
+          data = data.merge("wrapped_by" => @error_wrapped_by)
+        end
         @handle.set_sample_data(key, Appsignal::Utils::Data.generate(data))
       end
 
@@ -137,8 +142,9 @@ module Appsignal
 
       # Serializes the backtrace to a C-extension `Data` object and records the
       # error, then flushes the causes as `error_causes` sample data in the
-      # agent's first-line shape.
-      def set_error(class_name, message, backtrace, causes, root_cause_missing)
+      # agent's first-line shape. The extension transaction holds one error, so
+      # `wrapped_by` is sent as a tag of this transaction.
+      def set_error(class_name, message, backtrace, causes, root_cause_missing, wrapped_by = nil) # rubocop:disable Metrics/ParameterLists
         backtrace_data =
           if backtrace
             Appsignal::Utils::Data.generate(backtrace)
@@ -146,6 +152,7 @@ module Appsignal
             Appsignal::Extension.data_array_new
           end
         @handle.set_error(class_name, message, backtrace_data)
+        @error_wrapped_by = wrapped_by
 
         set_sample_data("error_causes", error_causes_sample_data(causes, root_cause_missing))
       end

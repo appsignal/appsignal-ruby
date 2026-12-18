@@ -4642,6 +4642,216 @@ describe Appsignal::Transaction do
       end
     end
 
+    context "when the error's class is a wrapper exception" do
+      before { Appsignal::Transaction.wrapper_exceptions << "ExampleException" }
+
+      let(:wrapper) do
+        begin
+          raise ExampleStandardError, "error cause"
+        rescue
+          raise ExampleException, "error wrapper"
+        end
+      rescue ExampleException => e
+        e
+      end
+
+      it "reports the error's cause" do
+        transaction.add_error(wrapper)
+
+        expect(transaction).to have_error("ExampleStandardError", "error cause")
+      end
+
+      it "tags the transaction with the wrapper's class name in agent mode", :agent_mode do
+        start_agent(**start_agent_args)
+        transaction.add_error(wrapper)
+        transaction.complete
+
+        expect(transaction).to include_tags("wrapped_by" => "ExampleException")
+      end
+
+      it "records the wrapper's class name on the exception event in collector mode",
+        :collector_mode do
+        start_collector_agent
+        transaction.add_error(wrapper)
+        transaction.complete
+
+        event = root_span.events.find { |e| e.name == "exception" }
+        expect(event.attributes["appsignal.wrapped_by"]).to eq("ExampleException")
+        expect(root_span.attributes).to_not include("appsignal.tag.wrapped_by")
+      end
+
+      it "keeps the transaction's own wrapped_by tag in agent mode", :agent_mode do
+        start_agent(**start_agent_args)
+        transaction.add_tags(:wrapped_by => "customer value")
+        transaction.add_error(wrapper)
+        transaction.complete
+
+        expect(transaction).to include_tags("wrapped_by" => "customer value")
+      end
+
+      it "keeps the transaction's own wrapped_by tag in collector mode", :collector_mode do
+        start_collector_agent
+        transaction.add_tags(:wrapped_by => "customer value")
+        transaction.add_error(wrapper)
+        transaction.complete
+
+        event = root_span.events.find { |e| e.name == "exception" }
+        expect(event.attributes["appsignal.wrapped_by"]).to eq("ExampleException")
+        expect(root_span.attributes["appsignal.tag.wrapped_by"]).to eq("customer value")
+      end
+
+      it "reports the error itself, not wrapped by anything, when it has no cause" do
+        error = ExampleException.new("no cause")
+        transaction.add_error(error)
+        transaction.complete
+
+        expect(transaction).to have_error("ExampleException", "no cause")
+        expect(transaction).to_not include_tags("wrapped_by" => anything)
+      end
+
+      context "with another error that is not wrapped" do
+        let(:other_error) do
+          ExampleStandardError.new("other error").tap { |e| e.set_backtrace(["line 2"]) }
+        end
+
+        it "tags only the transaction of the unwrapped error in agent mode", :agent_mode do
+          start_agent(**start_agent_args)
+          transaction.add_error(other_error)
+          transaction.add_error(wrapper)
+          transaction.complete
+
+          original_transaction, duplicate_transaction = created_transactions
+          expect(original_transaction).to have_error("ExampleStandardError", "other error")
+          expect(original_transaction).to_not include_tags("wrapped_by" => anything)
+          expect(duplicate_transaction).to have_error("ExampleStandardError", "error cause")
+          expect(duplicate_transaction).to include_tags("wrapped_by" => "ExampleException")
+        end
+
+        it "does not tag the duplicate of the unwrapped error's transaction in agent mode",
+          :agent_mode do
+          start_agent(**start_agent_args)
+          transaction.add_error(wrapper)
+          transaction.add_error(other_error)
+          transaction.complete
+
+          original_transaction, duplicate_transaction = created_transactions
+          expect(original_transaction).to have_error("ExampleStandardError", "error cause")
+          expect(original_transaction).to include_tags("wrapped_by" => "ExampleException")
+          expect(duplicate_transaction).to have_error("ExampleStandardError", "other error")
+          expect(duplicate_transaction).to_not include_tags("wrapped_by" => anything)
+        end
+
+        it "records the wrapper only on the unwrapped error's event in collector mode",
+          :collector_mode do
+          start_collector_agent
+          transaction.add_error(other_error)
+          transaction.add_error(wrapper)
+          transaction.complete
+
+          wrapped_by = root_span.events.select { |e| e.name == "exception" }.to_h do |e|
+            [e.attributes["exception.message"], e.attributes["appsignal.wrapped_by"]]
+          end
+          expect(wrapped_by).to eq("other error" => nil, "error cause" => "ExampleException")
+        end
+      end
+
+      context "when it is reported again on the same transaction" do
+        it "reports the error once after the error was reported in agent mode", :agent_mode do
+          start_agent(**start_agent_args)
+          transaction.add_error(wrapper)
+          transaction.add_error(wrapper.cause)
+
+          expect { transaction.complete }.to_not(change { created_transactions.count })
+          expect(transaction).to have_error("ExampleStandardError", "error cause")
+          expect(transaction).to include_tags("wrapped_by" => "ExampleException")
+        end
+
+        it "reports the error once after its cause was reported in agent mode", :agent_mode do
+          start_agent(**start_agent_args)
+          transaction.add_error(wrapper.cause)
+          transaction.add_error(wrapper)
+
+          expect { transaction.complete }.to_not(change { created_transactions.count })
+          expect(transaction).to have_error("ExampleStandardError", "error cause")
+          expect(transaction).to_not include_tags("wrapped_by" => anything)
+        end
+
+        it "does not tag the duplicate when the cause was reported first in agent mode",
+          :agent_mode do
+          start_agent(**start_agent_args)
+          other_error = ExampleStandardError.new("other error")
+          transaction.add_error(other_error)
+          transaction.add_error(wrapper.cause)
+          transaction.add_error(wrapper)
+          transaction.complete
+
+          _original_transaction, duplicate_transaction = created_transactions
+          expect(created_transactions.count).to eq(2)
+          expect(duplicate_transaction).to have_error("ExampleStandardError", "error cause")
+          expect(duplicate_transaction).to_not include_tags("wrapped_by" => anything)
+        end
+
+        it "records one exception event in either order in collector mode", :collector_mode do
+          start_collector_agent
+          transaction.add_error(wrapper)
+          transaction.add_error(wrapper.cause)
+          transaction.complete
+
+          events = root_span.events.select { |e| e.name == "exception" }
+          expect(events.map { |e| e.attributes["exception.message"] }).to eq(["error cause"])
+        end
+      end
+
+      context "when it is reported again on another transaction" do
+        it "does not report the error again" do
+          transaction.add_error(wrapper)
+
+          transaction2 = new_transaction
+          transaction2.add_error(wrapper)
+          expect(transaction2).to_not have_error
+        end
+
+        it "does not report the error after its cause was reported" do
+          transaction.add_error(wrapper.cause)
+
+          transaction2 = new_transaction
+          transaction2.add_error(wrapper)
+          expect(transaction2).to_not have_error
+        end
+
+        it "does not report its cause after the error was reported" do
+          transaction.add_error(wrapper)
+
+          transaction2 = new_transaction
+          transaction2.add_error(wrapper.cause)
+          expect(transaction2).to_not have_error
+        end
+      end
+    end
+
+    context "when the error's class is a subclass of a wrapper exception" do
+      before do
+        stub_const("ExampleSubclassError", Class.new(ExampleStandardError))
+        Appsignal::Transaction.wrapper_exceptions << "ExampleStandardError"
+      end
+
+      it "reports the error itself" do
+        error =
+          begin
+            begin
+              raise "error cause"
+            rescue
+              raise ExampleSubclassError, "error wrapper"
+            end
+          rescue ExampleSubclassError => e
+            e
+          end
+        transaction.add_error(error)
+
+        expect(transaction).to have_error("ExampleSubclassError", "error wrapper")
+      end
+    end
+
     context "when a block is given" do
       it "stores the block, wrapped, in the error blocks" do
         called_with = nil
