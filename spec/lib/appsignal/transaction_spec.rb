@@ -4829,6 +4829,74 @@ describe Appsignal::Transaction do
       end
     end
 
+    context "when the error's class is a wrapper exception that is ignored" do
+      # The extension keeps `ignore_errors` from one start to the next, so the
+      # ignored class is one no other spec reports.
+      let(:options) { { :ignore_errors => ["IgnoredWrapperError"] } }
+      before do
+        stub_const("IgnoredWrapperError", Class.new(StandardError))
+        Appsignal::Transaction.wrapper_exceptions << "IgnoredWrapperError"
+      end
+
+      let(:wrapper) do
+        begin
+          raise ExampleStandardError, "error cause"
+        rescue
+          raise IgnoredWrapperError, "error wrapper"
+        end
+      rescue IgnoredWrapperError => e
+        e
+      end
+
+      it "reports the error itself, which the agent ignores, in agent mode", :agent_mode do
+        start_agent(**start_agent_args)
+        transaction.add_error(wrapper)
+        transaction.complete
+
+        expect(transaction).to_not have_error
+      end
+
+      it "reports the error itself in collector mode", :collector_mode do
+        start_collector_agent
+        transaction.add_error(wrapper)
+        transaction.complete
+
+        events = root_span.events.select { |e| e.name == "exception" }
+        expect(events.map { |e| e.attributes["exception.type"] }).to eq(["IgnoredWrapperError"])
+        expect(events.first.attributes).to_not have_key("appsignal.wrapped_by")
+      end
+
+      it "does not report its cause after the error was reported" do
+        transaction.add_error(wrapper)
+
+        transaction2 = new_transaction
+        transaction2.add_error(wrapper.cause)
+        expect(transaction2).to_not have_error
+      end
+
+      it "reports the error after its cause was reported, which the agent ignores, " \
+        "in agent mode", :agent_mode do
+        start_agent(**start_agent_args)
+        transaction.add_error(wrapper.cause)
+
+        transaction2 = new_transaction
+        transaction2.add_error(wrapper)
+        transaction2.complete
+        expect(transaction2).to_not have_error
+      end
+
+      it "reports the error after its cause was reported in collector mode", :collector_mode do
+        start_collector_agent
+        transaction.add_error(wrapper.cause)
+
+        transaction2 = new_transaction
+        transaction2.add_error(wrapper)
+        transaction2.complete
+        events = root_span.events.select { |e| e.name == "exception" }
+        expect(events.map { |e| e.attributes["exception.type"] }).to eq(["IgnoredWrapperError"])
+      end
+    end
+
     context "when the error's class is a subclass of a wrapper exception" do
       before do
         stub_const("ExampleSubclassError", Class.new(ExampleStandardError))

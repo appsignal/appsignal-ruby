@@ -1314,7 +1314,9 @@ module Appsignal
     end
 
     def unwrap_error(error)
-      return error unless self.class.wrapper_exceptions.include?(error.class.name)
+      class_name = error.class.name
+      return error unless self.class.wrapper_exceptions.include?(class_name)
+      return error if Appsignal.config[:ignore_errors].include?(class_name)
 
       error.cause || error
     end
