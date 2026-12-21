@@ -124,20 +124,145 @@ if DependencyHelper.opentelemetry_present?
         before { ENV.delete("OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE") }
         after { ENV.delete("OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE") }
 
-        it "defaults to 'delta' when unset" do
+        it "sets 'delta' when unset" do
           described_class.configure(config)
 
           expect(ENV.fetch("OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE"))
             .to eq("delta")
         end
 
-        it "preserves a user-set value" do
+        it "overrides a user-set value" do
           ENV["OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE"] = "cumulative"
 
           described_class.configure(config)
 
           expect(ENV.fetch("OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE"))
-            .to eq("cumulative")
+            .to eq("delta")
+        end
+      end
+
+      describe "metric temporality" do
+        let(:config) do
+          build_config(
+            :options => {
+              :name => "collector-mode-spec",
+              :push_api_key => "abc",
+              :collector_endpoint => OTLPCollectorServer.endpoint
+            }
+          )
+        end
+        let(:reader) { ::OpenTelemetry::SDK::Metrics::Export::InMemoryMetricPullExporter.new }
+        let(:meter) { ::OpenTelemetry.meter_provider.meter("temporality-spec") }
+
+        before { ENV.delete("OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE") }
+        after do
+          described_class.shutdown
+          Appsignal::Metrics::OpenTelemetryBackend.reset!
+          ENV.delete("OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE")
+        end
+
+        def configure_with_reader
+          described_class.configure(config)
+          ::OpenTelemetry.meter_provider.add_metric_reader(reader)
+          Appsignal::Metrics::OpenTelemetryBackend.reset!
+        end
+
+        def export(name)
+          reader.pull
+          snapshot = reader.metric_snapshots.find { |s| s.name == name }
+          reader.reset
+          snapshot
+        end
+
+        def exported_sums(name, increments)
+          increments.map do |increment|
+            yield increment
+            snapshot = export(name)
+            [snapshot.aggregation_temporality, snapshot.data_points.map(&:value)]
+          end
+        end
+
+        it "exports increment_counter's up-down counter as delta" do
+          configure_with_reader
+
+          exports = exported_sums("helper_counter", [2, -3]) do |increment|
+            Appsignal::Metrics::OpenTelemetryBackend.increment_counter(
+              "helper_counter", increment, {}
+            )
+          end
+
+          expect(exports).to eq([[:delta, [2.0]], [:delta, [-3.0]]])
+        end
+
+        it "exports an up-down counter as delta" do
+          configure_with_reader
+          counter = meter.create_up_down_counter("up_down_counter")
+
+          exports = exported_sums("up_down_counter", [2, -3]) { |i| counter.add(i) }
+
+          expect(exports).to eq([[:delta, [2]], [:delta, [-3]]])
+        end
+
+        it "exports an observable up-down counter as delta" do
+          configure_with_reader
+          observations = []
+          meter.create_observable_up_down_counter(
+            "observable_up_down_counter",
+            :callback => lambda { observations.shift }
+          )
+
+          exports = exported_sums("observable_up_down_counter", [2, -3]) do |i|
+            observations << i
+          end
+
+          expect(exports).to eq([[:delta, [2]], [:delta, [-3]]])
+        end
+
+        it "exports a counter as delta" do
+          configure_with_reader
+          counter = meter.create_counter("counter")
+
+          exports = exported_sums("counter", [2, 3]) { |i| counter.add(i) }
+
+          expect(exports).to eq([[:delta, [2]], [:delta, [3]]])
+        end
+
+        it "exports a histogram as delta" do
+          configure_with_reader
+          histogram = meter.create_histogram("histogram")
+
+          exports = [2, 3].map do |value|
+            histogram.record(value)
+            snapshot = export("histogram")
+            [snapshot.aggregation_temporality, snapshot.data_points.map(&:sum)]
+          end
+
+          expect(exports).to eq([[:delta, [2]], [:delta, [3]]])
+        end
+
+        it "exports a gauge's last value" do
+          configure_with_reader
+          gauge = meter.create_gauge("gauge")
+
+          exports = [2, 3].map do |value|
+            gauge.record(value)
+            export("gauge").data_points.map(&:value)
+          end
+
+          expect(exports).to eq([[2], [3]])
+        end
+
+        context "when the user sets a temporality preference" do
+          before { ENV["OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE"] = "cumulative" }
+
+          it "exports an up-down counter as delta" do
+            configure_with_reader
+            counter = meter.create_up_down_counter("up_down_counter")
+
+            exports = exported_sums("up_down_counter", [2, -3]) { |i| counter.add(i) }
+
+            expect(exports).to eq([[:delta, [2]], [:delta, [-3]]])
+          end
         end
       end
 
