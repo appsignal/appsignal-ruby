@@ -4638,7 +4638,7 @@ describe Appsignal::Transaction do
 
         transaction2 = new_transaction
         transaction2.add_error(error.cause)
-        expect(transaction).to_not have_error
+        expect(transaction2).to_not have_error
       end
     end
 
