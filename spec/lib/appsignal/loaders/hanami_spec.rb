@@ -26,15 +26,25 @@ if DependencyHelper.hanami_present?
       end
       after { uninstall_hanami_middleware }
 
+      def hanami_middleware_entries
+        middleware = ::Hanami.app.config.middleware
+        # Hanami 3 keeps a single list of middleware, where Hanami 2 keeps one
+        # per path prefix.
+        if middleware.respond_to?(:stack)
+          middleware.stack[::Hanami::Router::DEFAULT_PREFIX]
+        else
+          middleware.instance_variable_get(:@entries)
+        end
+      end
+
       def uninstall_hanami_middleware
-        middleware_stack = ::Hanami.app.config.middleware.stack[::Hanami::Router::DEFAULT_PREFIX]
-        middleware_stack.delete_if do |middleware|
+        hanami_middleware_entries.delete_if do |middleware|
           [Appsignal::Rack::HanamiMiddleware, Appsignal::Rack::EventMiddleware].include?(middleware.first)
         end
       end
 
       it "adds the instrumentation middleware to Sinatra::Base" do
-        expect(::Hanami.app.config.middleware.stack[::Hanami::Router::DEFAULT_PREFIX])
+        expect(hanami_middleware_entries)
           .to include(
             [Appsignal::Rack::EventMiddleware, [],
              *hanami_middleware_options],
