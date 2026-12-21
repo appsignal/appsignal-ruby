@@ -230,6 +230,11 @@ module DependencyHelper
       Gem::Version.new(::Hanami::VERSION) >= Gem::Version.new("2.2.0")
   end
 
+  def hanami3_present?
+    hanami_present? &&
+      Gem::Version.new(::Hanami::VERSION) >= Gem::Version.new("3.0.0")
+  end
+
   def dry_monitor_present?
     dependency_present? "dry-monitor"
   end
