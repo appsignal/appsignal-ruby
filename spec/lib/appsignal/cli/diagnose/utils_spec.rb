@@ -51,11 +51,7 @@ describe Appsignal::CLI::Diagnose::Utils do
 
     context "when file is bigger than read size" do
       let(:file_contents) do
-        "".tap do |s|
-          100.times do |i|
-            s << "line #{i}\n"
-          end
-        end
+        Array.new(100) { |i| "line #{i}\n" }.join
       end
 
       it "returns the last X bytes" do
