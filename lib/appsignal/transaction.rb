@@ -220,6 +220,20 @@ module Appsignal
       # @!visibility private
       attr_writer :last_errors
 
+      # @!visibility private
+      def last_error?(error)
+        last_errors.include?(error) || last_errors.include?(unwrap_error(error))
+      end
+
+      # @!visibility private
+      def unwrap_error(error)
+        class_name = error.class.name
+        return error unless wrapper_exceptions.include?(class_name)
+        return error if Appsignal.config[:ignore_errors].include?(class_name)
+
+        error.cause || error
+      end
+
       # Runs the block to emit the collector-mode `add_params`/`set_params`
       # deprecation warning the first time it is called in the process, then
       # stays quiet. The check-and-set is done under a lock so concurrent
@@ -1023,7 +1037,7 @@ module Appsignal
       return unless Appsignal.active?
 
       wrapper = error
-      error = unwrap_error(wrapper)
+      error = self.class.unwrap_error(wrapper)
       if error.instance_variable_get(:@__appsignal_error_reported) && !@errors.include?(error)
         return
       end
@@ -1311,14 +1325,6 @@ module Appsignal
           block.call(self)
         end
       end
-    end
-
-    def unwrap_error(error)
-      class_name = error.class.name
-      return error unless self.class.wrapper_exceptions.include?(class_name)
-      return error if Appsignal.config[:ignore_errors].include?(class_name)
-
-      error.cause || error
     end
 
     def _set_error(error)

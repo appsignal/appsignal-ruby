@@ -551,6 +551,49 @@ describe Appsignal::Transaction do
     end
   end
 
+  describe ".last_error?" do
+    let(:wrapper) do
+      begin
+        raise ExampleStandardError, "error cause"
+      rescue
+        raise ExampleException, "error wrapper"
+      end
+    rescue ExampleException => e
+      e
+    end
+
+    def report_last(error)
+      transaction = create_transaction
+      transaction.add_error(error)
+      transaction.complete
+    end
+
+    it "returns true for an error the last transaction reported" do
+      report_last(wrapper)
+
+      expect(described_class.last_error?(wrapper)).to be(true)
+    end
+
+    it "returns false for an error the last transaction did not report" do
+      report_last(ExampleStandardError.new("other error"))
+
+      expect(described_class.last_error?(wrapper)).to be(false)
+    end
+
+    it "returns true for a wrapper exception whose cause the last transaction reported" do
+      Appsignal::Transaction.wrapper_exceptions << "ExampleException"
+      report_last(wrapper)
+
+      expect(described_class.last_error?(wrapper)).to be(true)
+    end
+
+    it "returns false for an error whose cause the last transaction reported" do
+      report_last(wrapper.cause)
+
+      expect(described_class.last_error?(wrapper)).to be(false)
+    end
+  end
+
   describe "#complete" do
     let(:transaction) { create_transaction }
 
