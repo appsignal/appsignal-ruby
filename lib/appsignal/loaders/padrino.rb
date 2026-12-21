@@ -26,7 +26,7 @@ module Appsignal
       end
 
       module PadrinoIntegration
-        def route!(base = settings, pass_block = nil)
+        def route!(*)
           return super if !Appsignal.active? || env["sinatra.static_file"]
 
           begin

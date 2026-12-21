@@ -149,18 +149,21 @@ if DependencyHelper.padrino_present?
 
           context "with not existing route" do
             let(:path) { "/404" }
+            # Padrino 0.19 raises its not found error without the request in the
+            # message, so Sinatra renders its generic page instead.
+            let(:not_found_body) { %r{\A(GET &#x2F;404|<h1>Not Found</h1>)} }
 
             describe "sets the action to the app name and unknown action" do
               it "in agent mode", :agent_mode do
                 start_agent
-                perform(404, /^GET &#x2F;404/)
+                perform(404, not_found_body)
 
                 expect(last_transaction).to have_action("PadrinoTestApp#unknown")
               end
 
               it "in collector mode", :collector_mode do
                 start_collector_agent
-                perform(404, /^GET &#x2F;404/)
+                perform(404, not_found_body)
 
                 expect_collector_action("PadrinoTestApp#unknown")
               end
