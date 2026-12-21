@@ -221,10 +221,6 @@ matrix:
     - gem: "mongo"
     - gem: "ownership"
     - gem: "padrino"
-      exclude:
-        ruby:
-          - "4.1.0-preview2"
-          - "4.0.9"
     - gem: "psych-3"
       only:
         ruby:
