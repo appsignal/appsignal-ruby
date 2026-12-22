@@ -90,6 +90,39 @@ shared_examples "activesupport start finish override" do
     end
   end
 
+  describe "a start/finish event whose payload is not a Hash" do
+    def perform
+      payload = Object.new
+      instrumenter.start("object.payload", payload)
+      instrumenter.finish("object.payload", payload)
+    end
+
+    it "in agent mode", :agent_mode do
+      start_agent
+      transaction = http_request_transaction
+      set_current_transaction(transaction)
+      as.notifier = notifier
+
+      perform
+
+      expect(transaction).to include_event("name" => "object.payload")
+    end
+
+    it "in collector mode", :collector_mode do
+      start_collector_agent
+      transaction = http_request_transaction
+      set_current_transaction(transaction)
+      as.notifier = notifier
+
+      perform
+      Appsignal::Transaction.complete_current!
+
+      span = event_span_for("object.payload")
+      expect(span).not_to be_nil
+      expect(span.attributes).not_to have_key("error.type")
+    end
+  end
+
   describe "an event whose name starts with a bang" do
     def perform
       instrumenter.start("!sql.active_record", {})
