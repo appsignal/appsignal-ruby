@@ -106,6 +106,25 @@ describe Appsignal::Hooks::AtExit::AtExitCallback do
       end
     end
 
+    it_in_both_modes "doesn't report a wrapper exception if its cause is the last error reported" do
+      Appsignal::Transaction.wrapper_exceptions << "ExampleException"
+      expect(Appsignal).to_not receive(:stop)
+      begin
+        begin
+          raise ExampleStandardError, "error cause"
+        rescue
+          raise ExampleException, "error wrapper"
+        end
+      rescue ExampleException => error
+        Appsignal.report_error(error)
+        expect(created_transactions.count).to eq(1)
+
+        expect do
+          call_callback
+        end.to_not change { created_transactions.count }.from(1)
+      end
+    end
+
     it_in_both_modes "doesn't report the error if it is a SystemExit exception" do
       expect(Appsignal).to_not receive(:stop)
       with_error(SystemExit, "error message") do |error|

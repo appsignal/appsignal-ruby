@@ -105,6 +105,17 @@ module Appsignal
         create(namespace, **options)
       end
 
+      # The class names of errors that only wrap another error, their `cause`.
+      # An error of one of these classes is reported as its cause, with the
+      # wrapper's class name as `wrapped_by`. Names are matched exactly, so
+      # subclasses are not unwrapped.
+      #
+      # @return [Set<String>]
+      # @!visibility private
+      def wrapper_exceptions
+        @wrapper_exceptions ||= Set.new
+      end
+
       # Add a block, if given, to be executed after a transaction is created.
       # The block will be called with the transaction as an argument.
       # Returns the array of blocks that will be executed after a transaction
@@ -209,6 +220,20 @@ module Appsignal
       # @!visibility private
       attr_writer :last_errors
 
+      # @!visibility private
+      def last_error?(error)
+        last_errors.include?(error) || last_errors.include?(unwrap_error(error))
+      end
+
+      # @!visibility private
+      def unwrap_error(error)
+        class_name = error.class.name
+        return error unless wrapper_exceptions.include?(class_name)
+        return error if Appsignal.config[:ignore_errors].include?(class_name)
+
+        error.cause || error
+      end
+
       # Runs the block to emit the collector-mode `add_params`/`set_params`
       # deprecation warning the first time it is called in the process, then
       # stays quiet. The check-and-set is done under a lock so concurrent
@@ -266,6 +291,7 @@ module Appsignal
       # the duplicate transactions at completion. Collector mode runs blocks
       # when the error is added and never touches this.
       @error_blocks = Hash.new { |hash, key| hash[key] = [] }
+      @wrapped_by = {}
       @is_duplicate = false
       @error_set = nil
 
@@ -1010,6 +1036,8 @@ module Appsignal
       return unless error
       return unless Appsignal.active?
 
+      wrapper = error
+      error = self.class.unwrap_error(wrapper)
       if error.instance_variable_get(:@__appsignal_error_reported) && !@errors.include?(error)
         return
       end
@@ -1019,7 +1047,8 @@ module Appsignal
       # mode. `source` names the helper the block was given to, when known, so
       # the log points the customer at the right call.
       block = protect(source ? "the block passed to #{source}" : "the error block", &block) if block
-      internal_set_error(error, &block)
+      wrapped_by = wrapper.class.name unless error.equal?(wrapper)
+      internal_set_error(error, wrapped_by, &block)
 
       # Mark errors and their causes as tracked so we don't report duplicates,
       # but also not error causes if the wrapper error is already reported.
@@ -1129,7 +1158,7 @@ module Appsignal
       :session_data, :headers_buckets, :channels_set
 
     # @!visibility private
-    def internal_set_error(error, &block)
+    def internal_set_error(error, wrapped_by = nil, &block)
       is_new_error = !@errors.include?(error)
 
       if is_new_error && @errors.length >= ERRORS_LIMIT
@@ -1138,6 +1167,8 @@ module Appsignal
           "#{ERRORS_LIMIT} distinct errors will be reported."
         return
       end
+
+      @wrapped_by[error] = wrapped_by if wrapped_by && is_new_error
 
       if @errors.empty?
         _set_error(error)
@@ -1277,7 +1308,7 @@ module Appsignal
           # with a block that calls all the blocks set for that error
           # in the original transaction. Those blocks were already wrapped
           # when they were added, so they are called directly here.
-          transaction.internal_set_error(error) do
+          transaction.internal_set_error(error, @wrapped_by[error]) do
             @error_blocks[error].each do |block|
               block.call(transaction)
             end
@@ -1319,7 +1350,8 @@ module Appsignal
             :backtrace => cleaned_backtrace(cause.backtrace)
           }
         end,
-        root_cause_missing
+        root_cause_missing,
+        @wrapped_by[error]
       )
     end
 
