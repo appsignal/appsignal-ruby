@@ -2,7 +2,7 @@
 # This is a generated file by the `rake build_matrix:github:generate` task.
 # See `build_matrix.yml` for the build matrix.
 # Generate this file with `rake build_matrix:github:generate`.
-# Generated job count: 518
+# Generated job count: 519
 ---
 name: Ruby gem CI
 'on':
@@ -641,6 +641,110 @@ jobs:
       JRUBY_OPTS: ''
       COV: '1'
       BUNDLE_GEMFILE: gemfiles/grape-4-collector.gemfile
+  ruby_4-1-0-preview2__hanami-2-3_ubuntu-latest:
+    name: Ruby 4.1.0-preview2 - hanami-2.3
+    needs: ruby_4-1-0-preview2_ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - *1
+    - *2
+    - *3
+    - *4
+    - *5
+    - &16
+      name: Run tests
+      run: "./script/bundler_wrapper exec rake test"
+    - name: Upload example list
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ruby_4-1-0-preview2__hanami-2-3_ubuntu-latest
+        path: tmp/examples-*.json
+        if-no-files-found: error
+        retention-days: 1
+    env:
+      RAILS_ENV: test
+      JRUBY_OPTS: ''
+      COV: '1'
+      BUNDLE_GEMFILE: gemfiles/hanami-2.3.gemfile
+  ruby_4-1-0-preview2__hanami-2-3-collector_ubuntu-latest:
+    name: Ruby 4.1.0-preview2 - hanami-2.3-collector
+    needs: ruby_4-1-0-preview2_ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - *1
+    - *2
+    - *3
+    - *4
+    - *5
+    - *16
+    - name: Upload example list
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ruby_4-1-0-preview2__hanami-2-3-collector_ubuntu-latest
+        path: tmp/examples-*.json
+        if-no-files-found: error
+        retention-days: 1
+    env:
+      RAILS_ENV: test
+      JRUBY_OPTS: ''
+      COV: '1'
+      BUNDLE_GEMFILE: gemfiles/hanami-2.3-collector.gemfile
+  ruby_4-1-0-preview2__hanami-3-1_ubuntu-latest:
+    name: Ruby 4.1.0-preview2 - hanami-3.1
+    needs: ruby_4-1-0-preview2_ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - *1
+    - *2
+    - *3
+    - *4
+    - *5
+    - &17
+      name: Run tests
+      run: "./script/bundler_wrapper exec rake test"
+    - name: Upload example list
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ruby_4-1-0-preview2__hanami-3-1_ubuntu-latest
+        path: tmp/examples-*.json
+        if-no-files-found: error
+        retention-days: 1
+    env:
+      RAILS_ENV: test
+      JRUBY_OPTS: ''
+      COV: '1'
+      BUNDLE_GEMFILE: gemfiles/hanami-3.1.gemfile
+  ruby_4-1-0-preview2__hanami-3-1-collector_ubuntu-latest:
+    name: Ruby 4.1.0-preview2 - hanami-3.1-collector
+    needs: ruby_4-1-0-preview2_ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - *1
+    - *2
+    - *3
+    - *4
+    - *5
+    - *17
+    - name: Upload example list
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ruby_4-1-0-preview2__hanami-3-1-collector_ubuntu-latest
+        path: tmp/examples-*.json
+        if-no-files-found: error
+        retention-days: 1
+    env:
+      RAILS_ENV: test
+      JRUBY_OPTS: ''
+      COV: '1'
+      BUNDLE_GEMFILE: gemfiles/hanami-3.1-collector.gemfile
   ruby_4-1-0-preview2__http5_ubuntu-latest:
     name: Ruby 4.1.0-preview2 - http5
     needs: ruby_4-1-0-preview2_ubuntu-latest
@@ -652,7 +756,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &16
+    - &18
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -679,7 +783,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *16
+    - *18
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -704,7 +808,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &17
+    - &19
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -731,7 +835,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *17
+    - *19
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -756,7 +860,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &18
+    - &20
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -783,7 +887,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *18
+    - *20
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -808,7 +912,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &19
+    - &21
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -835,7 +939,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *19
+    - *21
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -860,7 +964,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &20
+    - &22
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -887,7 +991,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *20
+    - *22
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -912,7 +1016,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &21
+    - &23
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -939,7 +1043,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *21
+    - *23
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -964,7 +1068,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &22
+    - &24
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -991,7 +1095,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *22
+    - *24
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1016,7 +1120,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &23
+    - &25
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1043,7 +1147,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *23
+    - *25
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1068,7 +1172,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &24
+    - &26
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1095,7 +1199,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *24
+    - *26
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1120,7 +1224,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &25
+    - &27
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1147,7 +1251,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *25
+    - *27
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1172,7 +1276,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &26
+    - &28
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1199,7 +1303,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *26
+    - *28
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1224,7 +1328,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &27
+    - &29
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1251,7 +1355,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *27
+    - *29
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1276,7 +1380,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &28
+    - &30
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1303,7 +1407,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *28
+    - *30
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1328,7 +1432,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &29
+    - &31
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1355,7 +1459,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *29
+    - *31
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1380,7 +1484,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &30
+    - &32
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1407,7 +1511,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *30
+    - *32
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1432,7 +1536,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &31
+    - &33
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1459,7 +1563,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *31
+    - *33
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1484,7 +1588,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &32
+    - &34
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1511,7 +1615,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *32
+    - *34
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1536,7 +1640,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &33
+    - &35
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1563,7 +1667,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *33
+    - *35
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1588,7 +1692,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &34
+    - &36
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1615,7 +1719,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *34
+    - *36
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1640,7 +1744,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &35
+    - &37
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1667,7 +1771,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *35
+    - *37
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1692,7 +1796,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &36
+    - &38
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1719,7 +1823,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *36
+    - *38
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1744,7 +1848,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &37
+    - &39
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1771,7 +1875,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *37
+    - *39
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1796,7 +1900,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &38
+    - &40
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1823,7 +1927,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *38
+    - *40
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1848,7 +1952,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &39
+    - &41
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1875,7 +1979,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *39
+    - *41
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1900,7 +2004,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &40
+    - &42
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1927,7 +2031,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *40
+    - *42
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -1952,7 +2056,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &41
+    - &43
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -1979,7 +2083,7 @@ jobs:
     - *3
     - *4
     - *5
-    - *41
+    - *43
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2028,7 +2132,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - &42
+    - &44
       name: Install Ruby
       uses: ruby/setup-ruby@v1
       with:
@@ -2037,7 +2141,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &43
+    - &45
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Run tests without extension
@@ -2062,11 +2166,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *43
+    - *45
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2087,11 +2191,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &44
+    - &46
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2114,11 +2218,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *44
+    - *46
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2139,11 +2243,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &45
+    - &47
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2166,11 +2270,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *45
+    - *47
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2191,11 +2295,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &46
+    - &48
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2218,11 +2322,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *46
+    - *48
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2243,11 +2347,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &47
+    - &49
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2270,11 +2374,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *47
+    - *49
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2295,11 +2399,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &48
+    - &50
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2322,11 +2426,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *48
+    - *50
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2347,11 +2451,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &49
+    - &51
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2374,11 +2478,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *49
+    - *51
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2399,11 +2503,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &50
+    - &52
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2426,11 +2530,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *50
+    - *52
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2451,11 +2555,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &51
+    - &53
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2478,11 +2582,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *51
+    - *53
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2503,11 +2607,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &52
+    - &54
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2530,11 +2634,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *52
+    - *54
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2555,11 +2659,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &53
+    - &55
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2582,11 +2686,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *53
+    - *55
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2600,6 +2704,110 @@ jobs:
       JRUBY_OPTS: ''
       COV: '1'
       BUNDLE_GEMFILE: gemfiles/grape-4-collector.gemfile
+  ruby_4-0-9__hanami-2-3_ubuntu-latest:
+    name: Ruby 4.0.9 - hanami-2.3
+    needs: ruby_4-0-9_ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - *1
+    - *44
+    - *3
+    - *4
+    - *5
+    - &56
+      name: Run tests
+      run: "./script/bundler_wrapper exec rake test"
+    - name: Upload example list
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ruby_4-0-9__hanami-2-3_ubuntu-latest
+        path: tmp/examples-*.json
+        if-no-files-found: error
+        retention-days: 1
+    env:
+      RAILS_ENV: test
+      JRUBY_OPTS: ''
+      COV: '1'
+      BUNDLE_GEMFILE: gemfiles/hanami-2.3.gemfile
+  ruby_4-0-9__hanami-2-3-collector_ubuntu-latest:
+    name: Ruby 4.0.9 - hanami-2.3-collector
+    needs: ruby_4-0-9_ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - *1
+    - *44
+    - *3
+    - *4
+    - *5
+    - *56
+    - name: Upload example list
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ruby_4-0-9__hanami-2-3-collector_ubuntu-latest
+        path: tmp/examples-*.json
+        if-no-files-found: error
+        retention-days: 1
+    env:
+      RAILS_ENV: test
+      JRUBY_OPTS: ''
+      COV: '1'
+      BUNDLE_GEMFILE: gemfiles/hanami-2.3-collector.gemfile
+  ruby_4-0-9__hanami-3-1_ubuntu-latest:
+    name: Ruby 4.0.9 - hanami-3.1
+    needs: ruby_4-0-9_ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - *1
+    - *44
+    - *3
+    - *4
+    - *5
+    - &57
+      name: Run tests
+      run: "./script/bundler_wrapper exec rake test"
+    - name: Upload example list
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ruby_4-0-9__hanami-3-1_ubuntu-latest
+        path: tmp/examples-*.json
+        if-no-files-found: error
+        retention-days: 1
+    env:
+      RAILS_ENV: test
+      JRUBY_OPTS: ''
+      COV: '1'
+      BUNDLE_GEMFILE: gemfiles/hanami-3.1.gemfile
+  ruby_4-0-9__hanami-3-1-collector_ubuntu-latest:
+    name: Ruby 4.0.9 - hanami-3.1-collector
+    needs: ruby_4-0-9_ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - *1
+    - *44
+    - *3
+    - *4
+    - *5
+    - *57
+    - name: Upload example list
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ruby_4-0-9__hanami-3-1-collector_ubuntu-latest
+        path: tmp/examples-*.json
+        if-no-files-found: error
+        retention-days: 1
+    env:
+      RAILS_ENV: test
+      JRUBY_OPTS: ''
+      COV: '1'
+      BUNDLE_GEMFILE: gemfiles/hanami-3.1-collector.gemfile
   ruby_4-0-9__http5_ubuntu-latest:
     name: Ruby 4.0.9 - http5
     needs: ruby_4-0-9_ubuntu-latest
@@ -2607,11 +2815,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &54
+    - &58
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2634,11 +2842,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *54
+    - *58
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2659,11 +2867,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &55
+    - &59
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2686,11 +2894,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *55
+    - *59
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2711,11 +2919,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &56
+    - &60
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2738,11 +2946,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *56
+    - *60
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2763,11 +2971,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &57
+    - &61
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2790,11 +2998,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *57
+    - *61
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2815,11 +3023,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &58
+    - &62
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2842,11 +3050,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *58
+    - *62
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2867,11 +3075,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &59
+    - &63
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2894,11 +3102,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *59
+    - *63
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2919,11 +3127,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &60
+    - &64
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2946,11 +3154,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *60
+    - *64
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -2971,11 +3179,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &61
+    - &65
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -2998,11 +3206,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *61
+    - *65
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3023,11 +3231,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &62
+    - &66
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3050,11 +3258,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *62
+    - *66
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3075,11 +3283,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &63
+    - &67
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3102,11 +3310,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *63
+    - *67
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3127,11 +3335,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &64
+    - &68
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3154,11 +3362,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *64
+    - *68
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3179,11 +3387,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &65
+    - &69
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3206,11 +3414,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *65
+    - *69
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3231,11 +3439,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &66
+    - &70
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3258,11 +3466,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *66
+    - *70
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3283,11 +3491,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &67
+    - &71
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3310,11 +3518,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *67
+    - *71
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3335,11 +3543,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &68
+    - &72
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3362,11 +3570,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *68
+    - *72
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3387,11 +3595,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &69
+    - &73
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3414,11 +3622,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *69
+    - *73
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3439,11 +3647,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &70
+    - &74
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3466,11 +3674,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *70
+    - *74
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3491,11 +3699,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &71
+    - &75
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3518,11 +3726,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *71
+    - *75
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3543,11 +3751,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &72
+    - &76
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3570,11 +3778,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *72
+    - *76
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3595,11 +3803,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &73
+    - &77
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3622,11 +3830,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *73
+    - *77
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3647,11 +3855,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &74
+    - &78
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3674,11 +3882,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *74
+    - *78
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3699,11 +3907,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &75
+    - &79
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3726,11 +3934,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *75
+    - *79
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3751,11 +3959,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &76
+    - &80
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3778,11 +3986,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *76
+    - *80
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3803,11 +4011,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &77
+    - &81
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3830,11 +4038,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *77
+    - *81
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3855,11 +4063,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &78
+    - &82
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3882,11 +4090,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *78
+    - *82
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3907,11 +4115,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - &79
+    - &83
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -3934,11 +4142,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
-    - *79
+    - *83
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -3959,7 +4167,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *42
+    - *44
     - *3
     - *4
     - *5
@@ -3987,7 +4195,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - &80
+    - &84
       name: Install Ruby
       uses: ruby/setup-ruby@v1
       with:
@@ -3996,7 +4204,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &81
+    - &85
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Run tests without extension
@@ -4021,11 +4229,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *81
+    - *85
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4046,11 +4254,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &82
+    - &86
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4073,11 +4281,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *82
+    - *86
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4098,11 +4306,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &83
+    - &87
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4125,11 +4333,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *83
+    - *87
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4150,11 +4358,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &84
+    - &88
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4177,11 +4385,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *84
+    - *88
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4202,11 +4410,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &85
+    - &89
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4229,11 +4437,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *85
+    - *89
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4254,11 +4462,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &86
+    - &90
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4281,11 +4489,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *86
+    - *90
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4306,11 +4514,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &87
+    - &91
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4333,11 +4541,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *87
+    - *91
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4358,11 +4566,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &88
+    - &92
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4385,11 +4593,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *88
+    - *92
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4410,11 +4618,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &89
+    - &93
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4437,11 +4645,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *89
+    - *93
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4462,11 +4670,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &90
+    - &94
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4489,11 +4697,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *90
+    - *94
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4514,11 +4722,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &91
+    - &95
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4541,11 +4749,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *91
+    - *95
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4566,11 +4774,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &92
+    - &96
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4593,11 +4801,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *92
+    - *96
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4611,25 +4819,25 @@ jobs:
       JRUBY_OPTS: ''
       COV: '1'
       BUNDLE_GEMFILE: gemfiles/hanami-2.0-collector.gemfile
-  ruby_3-4-12__hanami-2-1_ubuntu-latest:
-    name: Ruby 3.4.12 - hanami-2.1
+  ruby_3-4-12__hanami-2-3_ubuntu-latest:
+    name: Ruby 3.4.12 - hanami-2.3
     needs: ruby_3-4-12_ubuntu-latest
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &93
+    - &97
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ruby_3-4-12__hanami-2-1_ubuntu-latest
+        name: ruby_3-4-12__hanami-2-3_ubuntu-latest
         path: tmp/examples-*.json
         if-no-files-found: error
         retention-days: 1
@@ -4637,24 +4845,24 @@ jobs:
       RAILS_ENV: test
       JRUBY_OPTS: ''
       COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.1.gemfile
-  ruby_3-4-12__hanami-2-1-collector_ubuntu-latest:
-    name: Ruby 3.4.12 - hanami-2.1-collector
+      BUNDLE_GEMFILE: gemfiles/hanami-2.3.gemfile
+  ruby_3-4-12__hanami-2-3-collector_ubuntu-latest:
+    name: Ruby 3.4.12 - hanami-2.3-collector
     needs: ruby_3-4-12_ubuntu-latest
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *93
+    - *97
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ruby_3-4-12__hanami-2-1-collector_ubuntu-latest
+        name: ruby_3-4-12__hanami-2-3-collector_ubuntu-latest
         path: tmp/examples-*.json
         if-no-files-found: error
         retention-days: 1
@@ -4662,26 +4870,26 @@ jobs:
       RAILS_ENV: test
       JRUBY_OPTS: ''
       COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.1-collector.gemfile
-  ruby_3-4-12__hanami-2-2_ubuntu-latest:
-    name: Ruby 3.4.12 - hanami-2.2
+      BUNDLE_GEMFILE: gemfiles/hanami-2.3-collector.gemfile
+  ruby_3-4-12__hanami-3-1_ubuntu-latest:
+    name: Ruby 3.4.12 - hanami-3.1
     needs: ruby_3-4-12_ubuntu-latest
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &94
+    - &98
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ruby_3-4-12__hanami-2-2_ubuntu-latest
+        name: ruby_3-4-12__hanami-3-1_ubuntu-latest
         path: tmp/examples-*.json
         if-no-files-found: error
         retention-days: 1
@@ -4689,24 +4897,24 @@ jobs:
       RAILS_ENV: test
       JRUBY_OPTS: ''
       COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.2.gemfile
-  ruby_3-4-12__hanami-2-2-collector_ubuntu-latest:
-    name: Ruby 3.4.12 - hanami-2.2-collector
+      BUNDLE_GEMFILE: gemfiles/hanami-3.1.gemfile
+  ruby_3-4-12__hanami-3-1-collector_ubuntu-latest:
+    name: Ruby 3.4.12 - hanami-3.1-collector
     needs: ruby_3-4-12_ubuntu-latest
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *94
+    - *98
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ruby_3-4-12__hanami-2-2-collector_ubuntu-latest
+        name: ruby_3-4-12__hanami-3-1-collector_ubuntu-latest
         path: tmp/examples-*.json
         if-no-files-found: error
         retention-days: 1
@@ -4714,7 +4922,7 @@ jobs:
       RAILS_ENV: test
       JRUBY_OPTS: ''
       COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.2-collector.gemfile
+      BUNDLE_GEMFILE: gemfiles/hanami-3.1-collector.gemfile
   ruby_3-4-12__http5_ubuntu-latest:
     name: Ruby 3.4.12 - http5
     needs: ruby_3-4-12_ubuntu-latest
@@ -4722,11 +4930,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &95
+    - &99
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4749,11 +4957,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *95
+    - *99
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4774,11 +4982,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &96
+    - &100
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4801,11 +5009,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *96
+    - *100
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4826,11 +5034,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &97
+    - &101
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4853,11 +5061,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *97
+    - *101
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4878,11 +5086,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &98
+    - &102
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4905,11 +5113,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *98
+    - *102
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4930,11 +5138,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &99
+    - &103
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -4957,11 +5165,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *99
+    - *103
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -4982,11 +5190,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &100
+    - &104
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5009,11 +5217,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *100
+    - *104
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5034,11 +5242,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &101
+    - &105
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5061,11 +5269,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *101
+    - *105
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5086,11 +5294,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &102
+    - &106
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5113,11 +5321,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *102
+    - *106
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5138,11 +5346,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &103
+    - &107
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5165,11 +5373,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *103
+    - *107
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5190,11 +5398,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &104
+    - &108
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5217,11 +5425,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *104
+    - *108
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5242,11 +5450,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &105
+    - &109
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5269,11 +5477,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *105
+    - *109
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5294,11 +5502,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &106
+    - &110
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5321,11 +5529,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *106
+    - *110
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5346,11 +5554,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &107
+    - &111
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5373,11 +5581,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *107
+    - *111
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5398,11 +5606,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &108
+    - &112
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5425,11 +5633,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *108
+    - *112
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5450,11 +5658,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &109
+    - &113
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5477,11 +5685,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *109
+    - *113
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5502,11 +5710,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &110
+    - &114
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5529,11 +5737,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *110
+    - *114
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5554,11 +5762,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &111
+    - &115
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5581,11 +5789,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *111
+    - *115
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5606,11 +5814,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &112
+    - &116
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5633,11 +5841,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *112
+    - *116
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5658,11 +5866,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &113
+    - &117
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5685,11 +5893,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *113
+    - *117
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5710,11 +5918,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &114
+    - &118
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5737,11 +5945,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *114
+    - *118
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5762,11 +5970,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &115
+    - &119
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5789,11 +5997,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *115
+    - *119
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5814,11 +6022,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &116
+    - &120
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5841,11 +6049,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *116
+    - *120
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5866,11 +6074,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &117
+    - &121
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5893,11 +6101,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *117
+    - *121
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5918,11 +6126,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &118
+    - &122
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5945,11 +6153,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *118
+    - *122
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -5970,11 +6178,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - &119
+    - &123
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -5997,11 +6205,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
-    - *119
+    - *123
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6022,7 +6230,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *80
+    - *84
     - *3
     - *4
     - *5
@@ -6050,7 +6258,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - &120
+    - &124
       name: Install Ruby
       uses: ruby/setup-ruby@v1
       with:
@@ -6059,7 +6267,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &121
+    - &125
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Run tests without extension
@@ -6084,11 +6292,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *121
+    - *125
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6109,11 +6317,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &122
+    - &126
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6136,11 +6344,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *122
+    - *126
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6161,11 +6369,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &123
+    - &127
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6188,11 +6396,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *123
+    - *127
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6213,11 +6421,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &124
+    - &128
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6240,11 +6448,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *124
+    - *128
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6265,11 +6473,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &125
+    - &129
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6292,11 +6500,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *125
+    - *129
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6317,11 +6525,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &126
+    - &130
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6344,11 +6552,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *126
+    - *130
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6369,11 +6577,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &127
+    - &131
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6396,11 +6604,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *127
+    - *131
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6421,11 +6629,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &128
+    - &132
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6448,11 +6656,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *128
+    - *132
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6473,11 +6681,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &129
+    - &133
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6500,11 +6708,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *129
+    - *133
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6525,11 +6733,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &130
+    - &134
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6552,11 +6760,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *130
+    - *134
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6577,11 +6785,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &131
+    - &135
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6604,11 +6812,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *131
+    - *135
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6629,11 +6837,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &132
+    - &136
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6656,11 +6864,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *132
+    - *136
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6674,25 +6882,25 @@ jobs:
       JRUBY_OPTS: ''
       COV: '1'
       BUNDLE_GEMFILE: gemfiles/hanami-2.0-collector.gemfile
-  ruby_3-3-13__hanami-2-1_ubuntu-latest:
-    name: Ruby 3.3.13 - hanami-2.1
+  ruby_3-3-13__hanami-2-3_ubuntu-latest:
+    name: Ruby 3.3.13 - hanami-2.3
     needs: ruby_3-3-13_ubuntu-latest
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &133
+    - &137
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ruby_3-3-13__hanami-2-1_ubuntu-latest
+        name: ruby_3-3-13__hanami-2-3_ubuntu-latest
         path: tmp/examples-*.json
         if-no-files-found: error
         retention-days: 1
@@ -6700,24 +6908,24 @@ jobs:
       RAILS_ENV: test
       JRUBY_OPTS: ''
       COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.1.gemfile
-  ruby_3-3-13__hanami-2-1-collector_ubuntu-latest:
-    name: Ruby 3.3.13 - hanami-2.1-collector
+      BUNDLE_GEMFILE: gemfiles/hanami-2.3.gemfile
+  ruby_3-3-13__hanami-2-3-collector_ubuntu-latest:
+    name: Ruby 3.3.13 - hanami-2.3-collector
     needs: ruby_3-3-13_ubuntu-latest
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *133
+    - *137
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ruby_3-3-13__hanami-2-1-collector_ubuntu-latest
+        name: ruby_3-3-13__hanami-2-3-collector_ubuntu-latest
         path: tmp/examples-*.json
         if-no-files-found: error
         retention-days: 1
@@ -6725,26 +6933,26 @@ jobs:
       RAILS_ENV: test
       JRUBY_OPTS: ''
       COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.1-collector.gemfile
-  ruby_3-3-13__hanami-2-2_ubuntu-latest:
-    name: Ruby 3.3.13 - hanami-2.2
+      BUNDLE_GEMFILE: gemfiles/hanami-2.3-collector.gemfile
+  ruby_3-3-13__hanami-3-1_ubuntu-latest:
+    name: Ruby 3.3.13 - hanami-3.1
     needs: ruby_3-3-13_ubuntu-latest
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &134
+    - &138
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ruby_3-3-13__hanami-2-2_ubuntu-latest
+        name: ruby_3-3-13__hanami-3-1_ubuntu-latest
         path: tmp/examples-*.json
         if-no-files-found: error
         retention-days: 1
@@ -6752,24 +6960,24 @@ jobs:
       RAILS_ENV: test
       JRUBY_OPTS: ''
       COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.2.gemfile
-  ruby_3-3-13__hanami-2-2-collector_ubuntu-latest:
-    name: Ruby 3.3.13 - hanami-2.2-collector
+      BUNDLE_GEMFILE: gemfiles/hanami-3.1.gemfile
+  ruby_3-3-13__hanami-3-1-collector_ubuntu-latest:
+    name: Ruby 3.3.13 - hanami-3.1-collector
     needs: ruby_3-3-13_ubuntu-latest
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *134
+    - *138
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ruby_3-3-13__hanami-2-2-collector_ubuntu-latest
+        name: ruby_3-3-13__hanami-3-1-collector_ubuntu-latest
         path: tmp/examples-*.json
         if-no-files-found: error
         retention-days: 1
@@ -6777,7 +6985,7 @@ jobs:
       RAILS_ENV: test
       JRUBY_OPTS: ''
       COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.2-collector.gemfile
+      BUNDLE_GEMFILE: gemfiles/hanami-3.1-collector.gemfile
   ruby_3-3-13__http5_ubuntu-latest:
     name: Ruby 3.3.13 - http5
     needs: ruby_3-3-13_ubuntu-latest
@@ -6785,11 +6993,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &135
+    - &139
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6812,11 +7020,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *135
+    - *139
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6837,11 +7045,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &136
+    - &140
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6864,11 +7072,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *136
+    - *140
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6889,11 +7097,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &137
+    - &141
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6916,11 +7124,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *137
+    - *141
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6941,11 +7149,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &138
+    - &142
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -6968,11 +7176,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *138
+    - *142
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -6993,11 +7201,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &139
+    - &143
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7020,11 +7228,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *139
+    - *143
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7045,11 +7253,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &140
+    - &144
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7072,11 +7280,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *140
+    - *144
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7097,11 +7305,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &141
+    - &145
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7124,11 +7332,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *141
+    - *145
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7149,11 +7357,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &142
+    - &146
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7176,11 +7384,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *142
+    - *146
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7201,11 +7409,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &143
+    - &147
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7228,11 +7436,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *143
+    - *147
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7253,11 +7461,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &144
+    - &148
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7280,11 +7488,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *144
+    - *148
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7305,11 +7513,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &145
+    - &149
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7332,11 +7540,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *145
+    - *149
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7357,11 +7565,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &146
+    - &150
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7384,11 +7592,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *146
+    - *150
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7409,11 +7617,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &147
+    - &151
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7436,11 +7644,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *147
+    - *151
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7461,11 +7669,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &148
+    - &152
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7488,11 +7696,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *148
+    - *152
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7513,11 +7721,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &149
+    - &153
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7540,11 +7748,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *149
+    - *153
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7565,11 +7773,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &150
+    - &154
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7592,11 +7800,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *150
+    - *154
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7617,11 +7825,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &151
+    - &155
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7644,11 +7852,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *151
+    - *155
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7669,11 +7877,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &152
+    - &156
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7696,11 +7904,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *152
+    - *156
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7721,11 +7929,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &153
+    - &157
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7748,11 +7956,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *153
+    - *157
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7773,11 +7981,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &154
+    - &158
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7800,11 +8008,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *154
+    - *158
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7825,11 +8033,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &155
+    - &159
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7852,11 +8060,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *155
+    - *159
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7877,11 +8085,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &156
+    - &160
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7904,11 +8112,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *156
+    - *160
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7929,11 +8137,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &157
+    - &161
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -7956,11 +8164,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *157
+    - *161
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -7981,11 +8189,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - &158
+    - &162
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8008,11 +8216,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
-    - *158
+    - *162
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8033,7 +8241,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *120
+    - *124
     - *3
     - *4
     - *5
@@ -8061,7 +8269,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - &159
+    - &163
       name: Install Ruby
       uses: ruby/setup-ruby@v1
       with:
@@ -8070,7 +8278,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &160
+    - &164
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Run tests without extension
@@ -8095,11 +8303,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *160
+    - *164
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8120,11 +8328,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &161
+    - &165
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8147,11 +8355,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *161
+    - *165
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8172,11 +8380,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &162
+    - &166
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8199,11 +8407,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *162
+    - *166
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8224,11 +8432,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &163
+    - &167
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8251,11 +8459,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *163
+    - *167
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8276,11 +8484,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &164
+    - &168
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8303,11 +8511,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *164
+    - *168
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8328,11 +8536,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &165
+    - &169
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8355,11 +8563,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *165
+    - *169
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8380,11 +8588,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &166
+    - &170
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8407,11 +8615,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *166
+    - *170
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8432,11 +8640,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &167
+    - &171
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8459,11 +8667,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *167
+    - *171
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8484,11 +8692,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &168
+    - &172
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8511,11 +8719,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *168
+    - *172
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8536,11 +8744,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &169
+    - &173
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8563,11 +8771,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *169
+    - *173
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8581,25 +8789,25 @@ jobs:
       JRUBY_OPTS: ''
       COV: '1'
       BUNDLE_GEMFILE: gemfiles/hanami-2.0-collector.gemfile
-  ruby_3-2-11__hanami-2-1_ubuntu-latest:
-    name: Ruby 3.2.11 - hanami-2.1
+  ruby_3-2-11__hanami-2-3_ubuntu-latest:
+    name: Ruby 3.2.11 - hanami-2.3
     needs: ruby_3-2-11_ubuntu-latest
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &170
+    - &174
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ruby_3-2-11__hanami-2-1_ubuntu-latest
+        name: ruby_3-2-11__hanami-2-3_ubuntu-latest
         path: tmp/examples-*.json
         if-no-files-found: error
         retention-days: 1
@@ -8607,24 +8815,24 @@ jobs:
       RAILS_ENV: test
       JRUBY_OPTS: ''
       COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.1.gemfile
-  ruby_3-2-11__hanami-2-1-collector_ubuntu-latest:
-    name: Ruby 3.2.11 - hanami-2.1-collector
+      BUNDLE_GEMFILE: gemfiles/hanami-2.3.gemfile
+  ruby_3-2-11__hanami-2-3-collector_ubuntu-latest:
+    name: Ruby 3.2.11 - hanami-2.3-collector
     needs: ruby_3-2-11_ubuntu-latest
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *170
+    - *174
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ruby_3-2-11__hanami-2-1-collector_ubuntu-latest
+        name: ruby_3-2-11__hanami-2-3-collector_ubuntu-latest
         path: tmp/examples-*.json
         if-no-files-found: error
         retention-days: 1
@@ -8632,59 +8840,7 @@ jobs:
       RAILS_ENV: test
       JRUBY_OPTS: ''
       COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.1-collector.gemfile
-  ruby_3-2-11__hanami-2-2_ubuntu-latest:
-    name: Ruby 3.2.11 - hanami-2.2
-    needs: ruby_3-2-11_ubuntu-latest
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-    - *1
-    - *159
-    - *3
-    - *4
-    - *5
-    - &171
-      name: Run tests
-      run: "./script/bundler_wrapper exec rake test"
-    - name: Upload example list
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: ruby_3-2-11__hanami-2-2_ubuntu-latest
-        path: tmp/examples-*.json
-        if-no-files-found: error
-        retention-days: 1
-    env:
-      RAILS_ENV: test
-      JRUBY_OPTS: ''
-      COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.2.gemfile
-  ruby_3-2-11__hanami-2-2-collector_ubuntu-latest:
-    name: Ruby 3.2.11 - hanami-2.2-collector
-    needs: ruby_3-2-11_ubuntu-latest
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-    - *1
-    - *159
-    - *3
-    - *4
-    - *5
-    - *171
-    - name: Upload example list
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: ruby_3-2-11__hanami-2-2-collector_ubuntu-latest
-        path: tmp/examples-*.json
-        if-no-files-found: error
-        retention-days: 1
-    env:
-      RAILS_ENV: test
-      JRUBY_OPTS: ''
-      COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.2-collector.gemfile
+      BUNDLE_GEMFILE: gemfiles/hanami-2.3-collector.gemfile
   ruby_3-2-11__http5_ubuntu-latest:
     name: Ruby 3.2.11 - http5
     needs: ruby_3-2-11_ubuntu-latest
@@ -8692,11 +8848,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &172
+    - &175
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8719,11 +8875,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *172
+    - *175
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8744,11 +8900,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &173
+    - &176
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8771,11 +8927,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *173
+    - *176
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8796,11 +8952,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &174
+    - &177
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8823,11 +8979,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *174
+    - *177
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8848,11 +9004,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &175
+    - &178
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8875,11 +9031,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *175
+    - *178
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8900,11 +9056,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &176
+    - &179
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8927,11 +9083,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *176
+    - *179
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -8952,11 +9108,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &177
+    - &180
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -8979,11 +9135,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *177
+    - *180
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9004,11 +9160,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &178
+    - &181
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9031,11 +9187,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *178
+    - *181
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9056,11 +9212,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &179
+    - &182
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9083,11 +9239,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *179
+    - *182
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9108,11 +9264,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &180
+    - &183
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9135,11 +9291,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *180
+    - *183
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9160,11 +9316,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &181
+    - &184
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9187,11 +9343,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *181
+    - *184
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9212,11 +9368,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &182
+    - &185
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9239,11 +9395,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *182
+    - *185
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9264,11 +9420,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &183
+    - &186
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9291,11 +9447,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *183
+    - *186
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9316,11 +9472,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &184
+    - &187
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9343,11 +9499,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *184
+    - *187
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9368,11 +9524,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &185
+    - &188
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9395,11 +9551,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *185
+    - *188
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9420,11 +9576,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &186
+    - &189
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9447,11 +9603,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *186
+    - *189
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9472,11 +9628,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &187
+    - &190
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9499,11 +9655,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *187
+    - *190
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9524,11 +9680,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &188
+    - &191
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9551,11 +9707,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *188
+    - *191
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9576,11 +9732,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &189
+    - &192
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9603,11 +9759,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *189
+    - *192
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9628,11 +9784,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &190
+    - &193
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9655,11 +9811,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *190
+    - *193
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9680,11 +9836,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &191
+    - &194
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9707,11 +9863,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *191
+    - *194
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9732,11 +9888,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &192
+    - &195
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9759,11 +9915,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *192
+    - *195
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9784,11 +9940,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &193
+    - &196
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9811,11 +9967,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *193
+    - *196
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9836,11 +9992,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &194
+    - &197
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9863,11 +10019,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *194
+    - *197
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9888,11 +10044,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - &195
+    - &198
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -9915,11 +10071,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
-    - *195
+    - *198
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -9940,7 +10096,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *159
+    - *163
     - *3
     - *4
     - *5
@@ -9968,7 +10124,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - &196
+    - &199
       name: Install Ruby
       uses: ruby/setup-ruby@v1
       with:
@@ -9977,7 +10133,7 @@ jobs:
     - *3
     - *4
     - *5
-    - &197
+    - &200
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Run tests without extension
@@ -10002,11 +10158,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *197
+    - *200
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10027,11 +10183,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &198
+    - &201
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10054,11 +10210,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *198
+    - *201
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10079,11 +10235,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &199
+    - &202
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10106,11 +10262,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *199
+    - *202
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10131,11 +10287,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &200
+    - &203
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10158,11 +10314,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *200
+    - *203
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10183,11 +10339,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &201
+    - &204
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10210,11 +10366,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *201
+    - *204
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10235,11 +10391,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &202
+    - &205
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10262,11 +10418,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *202
+    - *205
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10287,11 +10443,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &203
+    - &206
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10314,11 +10470,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *203
+    - *206
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10339,11 +10495,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &204
+    - &207
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10366,11 +10522,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *204
+    - *207
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10391,11 +10547,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &205
+    - &208
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10418,11 +10574,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *205
+    - *208
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10443,11 +10599,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &206
+    - &209
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10470,11 +10626,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *206
+    - *209
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10488,110 +10644,6 @@ jobs:
       JRUBY_OPTS: ''
       COV: '1'
       BUNDLE_GEMFILE: gemfiles/hanami-2.0-collector.gemfile
-  ruby_3-1-7__hanami-2-1_ubuntu-latest:
-    name: Ruby 3.1.7 - hanami-2.1
-    needs: ruby_3-1-7_ubuntu-latest
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-    - *1
-    - *196
-    - *3
-    - *4
-    - *5
-    - &207
-      name: Run tests
-      run: "./script/bundler_wrapper exec rake test"
-    - name: Upload example list
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: ruby_3-1-7__hanami-2-1_ubuntu-latest
-        path: tmp/examples-*.json
-        if-no-files-found: error
-        retention-days: 1
-    env:
-      RAILS_ENV: test
-      JRUBY_OPTS: ''
-      COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.1.gemfile
-  ruby_3-1-7__hanami-2-1-collector_ubuntu-latest:
-    name: Ruby 3.1.7 - hanami-2.1-collector
-    needs: ruby_3-1-7_ubuntu-latest
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-    - *1
-    - *196
-    - *3
-    - *4
-    - *5
-    - *207
-    - name: Upload example list
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: ruby_3-1-7__hanami-2-1-collector_ubuntu-latest
-        path: tmp/examples-*.json
-        if-no-files-found: error
-        retention-days: 1
-    env:
-      RAILS_ENV: test
-      JRUBY_OPTS: ''
-      COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.1-collector.gemfile
-  ruby_3-1-7__hanami-2-2_ubuntu-latest:
-    name: Ruby 3.1.7 - hanami-2.2
-    needs: ruby_3-1-7_ubuntu-latest
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-    - *1
-    - *196
-    - *3
-    - *4
-    - *5
-    - &208
-      name: Run tests
-      run: "./script/bundler_wrapper exec rake test"
-    - name: Upload example list
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: ruby_3-1-7__hanami-2-2_ubuntu-latest
-        path: tmp/examples-*.json
-        if-no-files-found: error
-        retention-days: 1
-    env:
-      RAILS_ENV: test
-      JRUBY_OPTS: ''
-      COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.2.gemfile
-  ruby_3-1-7__hanami-2-2-collector_ubuntu-latest:
-    name: Ruby 3.1.7 - hanami-2.2-collector
-    needs: ruby_3-1-7_ubuntu-latest
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-    - *1
-    - *196
-    - *3
-    - *4
-    - *5
-    - *208
-    - name: Upload example list
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: ruby_3-1-7__hanami-2-2-collector_ubuntu-latest
-        path: tmp/examples-*.json
-        if-no-files-found: error
-        retention-days: 1
-    env:
-      RAILS_ENV: test
-      JRUBY_OPTS: ''
-      COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.2-collector.gemfile
   ruby_3-1-7__http5_ubuntu-latest:
     name: Ruby 3.1.7 - http5
     needs: ruby_3-1-7_ubuntu-latest
@@ -10599,11 +10651,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &209
+    - &210
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10626,11 +10678,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *209
+    - *210
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10651,11 +10703,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &210
+    - &211
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10678,11 +10730,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *210
+    - *211
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10703,11 +10755,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &211
+    - &212
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10730,11 +10782,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *211
+    - *212
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10755,11 +10807,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &212
+    - &213
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10782,11 +10834,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *212
+    - *213
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10807,11 +10859,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &213
+    - &214
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10834,11 +10886,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *213
+    - *214
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10859,11 +10911,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &214
+    - &215
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10886,11 +10938,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *214
+    - *215
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10911,11 +10963,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &215
+    - &216
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10938,11 +10990,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *215
+    - *216
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -10963,11 +11015,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &216
+    - &217
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -10990,11 +11042,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *216
+    - *217
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11015,11 +11067,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &217
+    - &218
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -11042,11 +11094,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *217
+    - *218
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11067,11 +11119,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &218
+    - &219
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -11094,11 +11146,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *218
+    - *219
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11119,11 +11171,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &219
+    - &220
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -11146,11 +11198,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *219
+    - *220
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11171,11 +11223,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &220
+    - &221
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -11198,11 +11250,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *220
+    - *221
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11223,11 +11275,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &221
+    - &222
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -11250,11 +11302,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *221
+    - *222
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11275,11 +11327,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &222
+    - &223
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -11302,11 +11354,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *222
+    - *223
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11327,11 +11379,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &223
+    - &224
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -11354,11 +11406,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *223
+    - *224
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11379,11 +11431,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &224
+    - &225
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -11406,11 +11458,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *224
+    - *225
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11431,11 +11483,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &225
+    - &226
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -11458,11 +11510,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *225
+    - *226
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11483,11 +11535,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &226
+    - &227
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -11510,11 +11562,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *226
+    - *227
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11535,11 +11587,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &227
+    - &228
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -11562,11 +11614,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *227
+    - *228
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11587,11 +11639,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &228
+    - &229
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -11614,11 +11666,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *228
+    - *229
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11639,11 +11691,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - &229
+    - &230
       name: Run tests
       run: "./script/bundler_wrapper exec rake test"
     - name: Upload example list
@@ -11666,11 +11718,11 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
-    - *229
+    - *230
     - name: Upload example list
       if: always()
       uses: actions/upload-artifact@v4
@@ -11691,7 +11743,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *196
+    - *199
     - *3
     - *4
     - *5
@@ -11719,7 +11771,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - &230
+    - &231
       name: Install Ruby
       uses: ruby/setup-ruby@v1
       with:
@@ -11752,7 +11804,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -11778,7 +11830,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -11804,7 +11856,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -11830,7 +11882,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -11856,7 +11908,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -11882,7 +11934,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -11908,7 +11960,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -11934,7 +11986,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -11960,7 +12012,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -11979,32 +12031,6 @@ jobs:
       JRUBY_OPTS: ''
       COV: '1'
       BUNDLE_GEMFILE: gemfiles/hanami-2.0.gemfile
-  ruby_3-0-7__hanami-2-1_ubuntu-latest:
-    name: Ruby 3.0.7 - hanami-2.1
-    needs: ruby_3-0-7_ubuntu-latest
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-    - *1
-    - *230
-    - *3
-    - *4
-    - *5
-    - name: Run tests
-      run: "./script/bundler_wrapper exec rake test"
-    - name: Upload example list
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: ruby_3-0-7__hanami-2-1_ubuntu-latest
-        path: tmp/examples-*.json
-        if-no-files-found: error
-        retention-days: 1
-    env:
-      RAILS_ENV: test
-      JRUBY_OPTS: ''
-      COV: '1'
-      BUNDLE_GEMFILE: gemfiles/hanami-2.1.gemfile
   ruby_3-0-7__http5_ubuntu-latest:
     name: Ruby 3.0.7 - http5
     needs: ruby_3-0-7_ubuntu-latest
@@ -12012,7 +12038,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12038,7 +12064,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12064,7 +12090,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12090,7 +12116,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12116,7 +12142,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12142,7 +12168,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12168,7 +12194,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12194,7 +12220,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12220,7 +12246,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12246,7 +12272,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12272,7 +12298,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12298,7 +12324,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12324,7 +12350,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12350,7 +12376,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12376,7 +12402,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12402,7 +12428,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12428,7 +12454,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12454,7 +12480,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12480,7 +12506,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12506,7 +12532,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12532,7 +12558,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12558,7 +12584,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *230
+    - *231
     - *3
     - *4
     - *5
@@ -12586,7 +12612,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - &231
+    - &232
       name: Install Ruby
       uses: ruby/setup-ruby@v1
       with:
@@ -12619,7 +12645,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12645,7 +12671,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12671,7 +12697,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12697,7 +12723,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12723,7 +12749,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12749,7 +12775,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12775,7 +12801,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12801,7 +12827,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12827,7 +12853,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12853,7 +12879,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12879,7 +12905,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12905,7 +12931,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12931,7 +12957,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12957,7 +12983,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -12983,7 +13009,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -13009,7 +13035,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -13035,7 +13061,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -13061,7 +13087,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -13087,7 +13113,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -13113,7 +13139,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -13139,7 +13165,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -13165,7 +13191,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -13191,7 +13217,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -13217,7 +13243,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -13243,7 +13269,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -13269,7 +13295,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *231
+    - *232
     - *3
     - *4
     - *5
@@ -13297,7 +13323,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - &232
+    - &233
       name: Install Ruby
       uses: ruby/setup-ruby@v1
       with:
@@ -13330,7 +13356,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *232
+    - *233
     - *3
     - *4
     - *5
@@ -13356,7 +13382,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *232
+    - *233
     - *3
     - *4
     - *5
@@ -13382,7 +13408,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *232
+    - *233
     - *3
     - *4
     - *5
@@ -13408,7 +13434,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *232
+    - *233
     - *3
     - *4
     - *5
@@ -13434,7 +13460,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *232
+    - *233
     - *3
     - *4
     - *5
@@ -13460,7 +13486,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - *1
-    - *232
+    - *233
     - *3
     - *4
     - *5

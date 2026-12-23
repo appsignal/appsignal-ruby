@@ -76,6 +76,85 @@ if DependencyHelper.hanami2_present?
       end
     end
 
+    context "with a JSON request body" do
+      let(:app) do
+        action = Class.new(Hanami::Action) do
+          config.formats.accept(:json) if DependencyHelper.hanami3_present?
+
+          def handle(_request, response)
+            response.body = "ok"
+          end
+        end
+        router = Hanami::Router.new { post "/books/:id", :to => action.new }
+        # Hanami 2 parses the request body in a middleware in front of the
+        # router, and Hanami 3 in the action.
+        if DependencyHelper.hanami3_present?
+          router
+        else
+          require "hanami/middleware/body_parser"
+          Hanami::Middleware::BodyParser.new(router, :json)
+        end
+      end
+      let(:body) { { "book" => { "title" => "Dune" } } }
+      let(:env) do
+        Rack::MockRequest.env_for(
+          "/books/1?query=search",
+          :method => "POST",
+          :input => JSON.dump(body),
+          "CONTENT_TYPE" => "application/json"
+        )
+      end
+      let(:expected_params) do
+        { "id" => "1", "query" => "search", "book" => { "title" => "Dune" } }
+      end
+
+      describe "sets the path, query and body parameters on the transaction" do
+        def perform
+          middleware.call(env)
+        end
+
+        it "in agent mode", :agent_mode do
+          start_agent
+          perform
+
+          expect(last_transaction).to include_params(expected_params)
+        end
+
+        it "in collector mode", :collector_mode do
+          start_collector_agent
+          perform
+
+          params = JSON.parse(root_span.attributes["appsignal.request.payload"])
+          expect(params).to include(expected_params)
+        end
+      end
+
+      context "with a body parameter named like a path parameter" do
+        let(:body) { { "id" => "2" } }
+
+        describe "sets the path parameter on the transaction" do
+          def perform
+            middleware.call(env)
+          end
+
+          it "in agent mode", :agent_mode do
+            start_agent
+            perform
+
+            expect(last_transaction).to include_params("id" => "1")
+          end
+
+          it "in collector mode", :collector_mode do
+            start_collector_agent
+            perform
+
+            params = JSON.parse(root_span.attributes["appsignal.request.payload"])
+            expect(params).to include("id" => "1")
+          end
+        end
+      end
+    end
+
     describe "reports a process_action.hanami event" do
       def perform
         make_request(env)
