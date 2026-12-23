@@ -930,6 +930,57 @@ if DependencyHelper.sidekiq_present?
       end
     end
 
+    if DependencyHelper.dependency_present?("sidekiq-delay_extensions")
+      context "when using the sidekiq-delay_extensions gem" do
+        # The parts of the gem that enqueue a job. `enable_delay!` would also
+        # load `sidekiq/api`, which is stubbed in this test suite.
+        require "sidekiq/delay_extensions"
+        require "sidekiq/delay_extensions/yaml"
+        require "sidekiq/delay_extensions/generic_job"
+        require "sidekiq/delay_extensions/class_methods"
+        require "sidekiq/delay_extensions/active_record"
+
+        # Enqueue through the gem itself, so the job hash is the one it builds.
+        def delayed_job(target, job_class)
+          job = nil
+          allow(job_class).to receive(:client_push) { |pushed| job = pushed }
+          target.delay.foo_method(:bar => "baz")
+          # Sidekiq stores the job class as a string.
+          job.merge("class" => job["class"].to_s)
+        end
+
+        context "with a delayed class method" do
+          let(:item) do
+            DelayedTestClass.extend(Sidekiq::DelayExtensions::Klass)
+            delayed_job(DelayedTestClass, Sidekiq::DelayExtensions::DelayedClass)
+          end
+
+          it "uses the delayed class and method name for the action", :agent_mode do
+            start_agent(**start_agent_args)
+            perform_sidekiq_job
+
+            expect(transaction).to have_action("DelayedTestClass.foo_method")
+            expect(transaction).to include_params([{ "bar" => "baz" }])
+          end
+        end
+
+        context "with a delayed instance method" do
+          let(:item) do
+            target = DelayedTestClass.new
+            target.extend(Sidekiq::DelayExtensions::ActiveRecord)
+            delayed_job(target, Sidekiq::DelayExtensions::DelayedModel)
+          end
+
+          it "uses the class of the instance for the action", :agent_mode do
+            start_agent(**start_agent_args)
+            perform_sidekiq_job
+
+            expect(transaction).to have_action("DelayedTestClass#foo_method")
+          end
+        end
+      end
+    end
+
     context "when using the Sidekiq ActiveRecord instance delayed extension" do
       let(:item) do
         {
