@@ -104,6 +104,7 @@ describe Appsignal::Hooks::MongoMonitorSubscriber do
         expect(span.attributes).not_to have_key("db.collection.name")
         expect(span.attributes["appsignal.body"]).to eq("{\"foo\":\"?\"}")
         expect(span.attributes).not_to have_key("error.type")
+        expect(span.status.code).not_to eq(::OpenTelemetry::Trace::Status::ERROR)
 
         snapshot = metric_snapshot("mongodb_query_duration")
         expect(snapshot).not_to be_nil
@@ -197,6 +198,7 @@ describe Appsignal::Hooks::MongoMonitorSubscriber do
         # The query failed, and MongoDB named the error in the document it
         # replied with, along with its own code for it.
         expect(span.attributes["error.type"]).to eq("NamespaceNotFound")
+        expect(span.status.code).to eq(::OpenTelemetry::Trace::Status::ERROR)
         expect(span.attributes["db.response.status_code"]).to eq("26")
       end
     end
@@ -239,6 +241,7 @@ describe Appsignal::Hooks::MongoMonitorSubscriber do
         # is no error name or code to report. The span says what it can with
         # the fallback the semantic conventions define.
         expect(span.attributes["error.type"]).to eq("_OTHER")
+        expect(span.status.code).to eq(::OpenTelemetry::Trace::Status::ERROR)
         expect(span.attributes).to_not have_key("db.response.status_code")
       end
     end

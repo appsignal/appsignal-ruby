@@ -65,18 +65,15 @@ module Appsignal
         store   = transaction.store("mongo_driver")
         command = store.delete(event.request_id) || {}
 
-        # Say what kind of failure ended the query, which the OpenTelemetry
-        # semantic conventions ask for on a span whose operation failed. The
-        # driver reports a failure by calling us rather than by raising, so this
-        # is the only place it can be read. Set before the event is finished, so
-        # it lands on the query's own span.
+        # Mark the query's span as failed. The driver reports a failure by
+        # calling us rather than by raising, so this is the only place it can be
+        # read. Marked before the event is finished, so it lands on the query's
+        # own span.
         #
         # Only a failure event carries a failure, which is what tells the two
         # apart here.
         if event.respond_to?(:failure)
-          transaction.add_opentelemetry_attributes(
-            Appsignal::OpenTelemetry::ErrorType.attributes_for(error_name(event.failure))
-          )
+          transaction.record_failure(error_name(event.failure))
           # MongoDB's own code for the error, which the conventions ask for
           # whenever the database reported one.
           transaction.add_opentelemetry_attributes(

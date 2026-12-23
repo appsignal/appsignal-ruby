@@ -135,6 +135,9 @@ module Appsignal
         @breadcrumbs = @breadcrumbs.last(Appsignal::Transaction::BREADCRUMB_LIMIT)
       end
 
+      def set_failure(_error_type)
+      end
+
       # Serializes the backtrace to a C-extension `Data` object and records the
       # error, then flushes the causes as `error_causes` sample data in the
       # agent's first-line shape.

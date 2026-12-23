@@ -42,6 +42,7 @@ shared_examples "activesupport instrument override" do
       expect(scope_of(span)).to eq(["appsignal-ruby/active_record", Appsignal::VERSION])
       expect(span.attributes).not_to have_key("appsignal.body")
       expect(span.attributes).not_to have_key("error.type")
+      expect(span.status.code).not_to eq(::OpenTelemetry::Trace::Status::ERROR)
     end
   end
 
@@ -524,6 +525,46 @@ shared_examples "activesupport instrument override" do
       expect(span.attributes["db.system.name"]).to eq("other_sql")
       # The block raised, so the operation the span describes failed.
       expect(span.attributes["error.type"]).to eq("ExampleException")
+      expect(span.status.code).to eq(::OpenTelemetry::Trace::Status::ERROR)
+    end
+  end
+
+  describe "when an error is raised in an instrumented block while events are ignored" do
+    def perform
+      expect do
+        Appsignal.ignore_instrumentation_events do
+          as.instrument("sql.active_record", :sql => "SQL") do
+            raise ExampleException, "foo"
+          end
+        end
+      end.to raise_error(ExampleException, "foo")
+    end
+
+    it "in agent mode", :agent_mode do
+      start_agent
+      transaction = http_request_transaction
+      set_current_transaction(transaction)
+      as.notifier = notifier
+
+      perform
+
+      expect(transaction).to_not include_events
+    end
+
+    it "in collector mode", :collector_mode do
+      start_collector_agent
+      transaction = http_request_transaction
+      set_current_transaction(transaction)
+      as.notifier = notifier
+
+      perform
+      Appsignal::Transaction.complete_current!
+
+      # No event span was started, so the failure must not end up on the
+      # transaction's own span instead.
+      expect(event_spans).to be_empty
+      expect(root_span.attributes).not_to have_key("error.type")
+      expect(root_span.status.code).not_to eq(::OpenTelemetry::Trace::Status::ERROR)
     end
   end
 

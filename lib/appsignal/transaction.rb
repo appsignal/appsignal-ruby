@@ -999,6 +999,20 @@ module Appsignal
     end
 
     # @!visibility private
+    #
+    # Marks AppSignal's current span as failed: the open event span, or the
+    # root span when no event is open. `error_type` names the kind of failure,
+    # such as an exception's class name.
+    #
+    # A paused transaction starts no event spans, so the current span would be
+    # the root span rather than the one that failed.
+    def record_failure(error_type)
+      return if paused?
+
+      @backend.set_failure(error_type)
+    end
+
+    # @!visibility private
     # @see Appsignal::Helpers::Instrumentation#report_error
     def add_error(error, source: nil, &block)
       unless error.is_a?(Exception)
@@ -1097,19 +1111,11 @@ module Appsignal
       )
       yield if block_given?
     rescue Exception => error
-      # The block raised, so the operation this event describes failed. Say what
-      # kind of failure it was, which the OpenTelemetry semantic conventions ask
-      # for. This runs before the `ensure` below finishes the event, so the
-      # attribute lands on the event's own span. The error itself is not reported
-      # here; whatever catches it decides that.
-      #
-      # A paused transaction never started an event span, so there would be no
-      # span of this event's to describe.
-      unless paused?
-        add_opentelemetry_attributes(
-          Appsignal::OpenTelemetry::ErrorType.attributes_for(error.class.name)
-        )
-      end
+      # The block raised, so the operation this event describes failed. This
+      # runs before the `ensure` below finishes the event, so the failure is
+      # marked on the event's own span. The error itself is not reported here;
+      # whatever catches it decides that.
+      record_failure(error.class.name)
 
       raise
     ensure
