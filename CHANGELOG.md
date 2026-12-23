@@ -1,5 +1,21 @@
 # AppSignal for Ruby gem Changelog
 
+## 5.0.9
+
+_Published on 2026-12-23._
+
+### Changed
+
+- Log a warning when a metric name does not follow AppSignal's metric naming rules: up to 240 lowercase letters, digits, dots and underscores, starting with a letter. `Appsignal.set_gauge`, `Appsignal.increment_counter` and `Appsignal.add_distribution_value` log it once for each such name, and still send the metric. A metric name that is `nil` or that cannot be converted to a string is now logged and dropped, instead of being sent under an empty name or raising an error. (patch [509d7ba5](https://github.com/appsignal/appsignal-ruby/commit/509d7ba5e7f284767d034a301fd3910c9730c47c))
+
+### Fixed
+
+- Fix the first backtrace line of an error cause being shown as application code when it is in a platform-specific gem, such as a gem built for JRuby (`appsignal-4.8.5-java`) or a precompiled native gem (`nokogiri-1.19.7-arm64-darwin`). (patch [3b5eccda](https://github.com/appsignal/appsignal-ruby/commit/3b5eccda151ca9fe1c9797519fcb7847dfe22f63))
+- Fix the first backtrace line of error causes missing on Ruby 3.4 and newer. (patch [8e95a7d2](https://github.com/appsignal/appsignal-ruby/commit/8e95a7d2b7b3c9d195c470005b74b527831c926b))
+- Fix the first backtrace line of an error cause raised in code run by `eval`, such as a method defined with a `class_eval` string. The line now points at the file and line that called `eval`, and is only shown as application code when that file is. (patch [364d8917](https://github.com/appsignal/appsignal-ruby/commit/364d8917dedf38495aeb3b2576a1dc2c14544f49))
+- In collector mode, report every value of the counter metrics set with `Appsignal.increment_counter`, and of OpenTelemetry up-down counters. Before this change, the first value reported for each combination of counter and tags in a process was lost. (patch [3fc39a8d](https://github.com/appsignal/appsignal-ruby/commit/3fc39a8d97932ff1f9f04826763f046252fe5ef2))
+- Fix a `NoMethodError` raised in the application when an `ActiveSupport::Notifications` event is instrumented with a payload that is not a Hash, such as an event object. This affected AppSignal for Ruby 5.0.0 and newer. (patch [d855d06f](https://github.com/appsignal/appsignal-ruby/commit/d855d06f4625b23e2bf6b16923e2d636459c1b9f))
+
 ## 5.0.8
 
 _Published on 2026-12-16._

@@ -1,5 +1,13 @@
 # AppSignal OpenTelemetry gem Changelog
 
+## 5.0.9
+
+_Published on 2026-12-23._
+
+### Changed
+
+- Update appsignal dependency to 5.0.9. (patch)
+
 ## 5.0.8
 
 _Published on 2026-12-16._
