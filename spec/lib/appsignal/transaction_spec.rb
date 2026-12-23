@@ -4723,6 +4723,17 @@ describe Appsignal::Transaction do
         expect(root_span.attributes).to_not include("appsignal.tag.wrapped_by")
       end
 
+      it "sets the wrapper's class name as the span's error type in collector mode",
+        :collector_mode do
+        start_collector_agent
+        transaction.add_error(wrapper)
+        transaction.complete
+
+        event = root_span.events.find { |e| e.name == "exception" }
+        expect(event.attributes["exception.type"]).to eq("ExampleStandardError")
+        expect(root_span.attributes["error.type"]).to eq("ExampleException")
+      end
+
       it "keeps the transaction's own wrapped_by tag in agent mode", :agent_mode do
         start_agent(**start_agent_args)
         transaction.add_tags(:wrapped_by => "customer value")

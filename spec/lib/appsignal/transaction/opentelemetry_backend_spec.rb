@@ -1005,6 +1005,15 @@ describe Appsignal::Transaction::OpenTelemetryBackend,
       expect(root_span_of(backend).attributes["error.type"]).to eq("RuntimeError")
     end
 
+    it "sets error.type on the span to the wrapper's class when the error was unwrapped" do
+      backend = create_backend
+      backend.set_error("RuntimeError", "boom", ["line 1"], [], false, "WrapperError")
+      backend.complete
+
+      expect(root_span_of(backend).attributes["error.type"]).to eq("WrapperError")
+      expect(exception_event(backend).attributes["exception.type"]).to eq("RuntimeError")
+    end
+
     it "keeps the last error.type when a span collects more than one error" do
       backend = create_backend
       backend.set_error("RuntimeError", "first", ["line 1"], [], false)

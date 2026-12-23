@@ -396,8 +396,11 @@ module Appsignal
         # failure ended the operation. It is an attribute of the span, unlike the
         # `exception.type` above, which is an attribute of the exception event.
         # When a span collects more than one error the last one wins, because a
-        # span can only say one thing here.
-        span.add_attributes(Appsignal::OpenTelemetry::ErrorType.attributes_for(class_name))
+        # span can only say one thing here. The operation ended with the wrapper,
+        # not with the error it wraps, so a wrapper names the error type.
+        span.add_attributes(
+          Appsignal::OpenTelemetry::ErrorType.attributes_for(wrapped_by || class_name)
+        )
         span.status = ::OpenTelemetry::Trace::Status.error
       end
 
