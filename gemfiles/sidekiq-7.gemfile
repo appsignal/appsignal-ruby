@@ -4,5 +4,6 @@ gem "ostruct"
 gem "rails"
 gem "rake"
 gem "sidekiq", "~> 7.0"
+gem "sidekiq-delay_extensions"
 
 gemspec :path => "../"

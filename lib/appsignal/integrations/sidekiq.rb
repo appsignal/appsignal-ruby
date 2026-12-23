@@ -75,7 +75,7 @@ module Appsignal
         args = job.fetch("args", [])
         job_class = job["class"]
         case job_class
-        when "Sidekiq::Extensions::DelayedModel"
+        when "Sidekiq::Extensions::DelayedModel", "Sidekiq::DelayExtensions::DelayedModel"
           safe_load(args[0], job_class) do |target, method, _|
             "#{target.class}##{method}"
           end
@@ -83,6 +83,11 @@ module Appsignal
           safe_load(args[0], job_class) do |target, method, _|
             "#{target}.#{method}"
           end
+        when /\ASidekiq::DelayExtensions::Delayed/
+          # Set by the sidekiq-delay_extensions gem to "Target.method". Not used
+          # for models, where the target is an instance and would give every
+          # record its own name.
+          job["display_class"] || job_class
         else
           job_class
         end
@@ -295,7 +300,7 @@ module Appsignal
       def parse_arguments(job)
         args = job.fetch("args", [])
         case job["class"]
-        when /\ASidekiq::Extensions::Delayed/
+        when /\ASidekiq::(Delay)?Extensions::Delayed/
           SidekiqActionName.safe_load(args[0], args) do |_, _, arg|
             arg
           end
