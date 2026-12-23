@@ -215,7 +215,16 @@ if DependencyHelper.opentelemetry_present?
             observations << i
           end
 
-          expect(exports).to eq([[:delta, [2]], [:delta, [-3]]])
+          # Before opentelemetry-metrics-sdk 0.24.1, the SDK added each
+          # observation to the sum as an increment, so each delta was the
+          # observation itself. From 0.24.1, an observation is the current
+          # value, and each delta is the change since the previous one.
+          sdk_version = Gem.loaded_specs["opentelemetry-metrics-sdk"].version
+          if sdk_version >= Gem::Version.new("0.24.1")
+            expect(exports).to eq([[:delta, [2]], [:delta, [-5]]])
+          else
+            expect(exports).to eq([[:delta, [2]], [:delta, [-3]]])
+          end
         end
 
         it "exports a counter as delta" do
