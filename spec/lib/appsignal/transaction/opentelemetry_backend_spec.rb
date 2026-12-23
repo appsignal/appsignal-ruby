@@ -1270,6 +1270,49 @@ describe Appsignal::Transaction::OpenTelemetryBackend,
     end
   end
 
+  describe "#set_failure" do
+    def root_span_of(backend)
+      backend_span_id = backend.instance_variable_get(:@span).context.span_id
+      span_exporter.finished_spans.find { |s| s.span_id == backend_span_id }
+    end
+
+    it "sets error.type and the error status on the root span when no event is open" do
+      backend = create_backend
+      backend.set_failure("RuntimeError")
+      backend.complete
+
+      root = root_span_of(backend)
+      expect(root.attributes["error.type"]).to eq("RuntimeError")
+      expect(root.status.code).to eq(::OpenTelemetry::Trace::Status::ERROR)
+    end
+
+    it "sets error.type and the error status on the open event span only" do
+      backend = create_backend
+      backend.start_event
+      backend.set_failure("RuntimeError")
+      backend.finish_event("sql.query", "title", "body", Appsignal::EventFormatter::DEFAULT)
+      backend.complete
+
+      event_span = span_exporter.finished_spans.find { |s| s.name == "sql.query (title)" }
+      expect(event_span.attributes["error.type"]).to eq("RuntimeError")
+      expect(event_span.status.code).to eq(::OpenTelemetry::Trace::Status::ERROR)
+
+      root = root_span_of(backend)
+      expect(root.attributes).not_to have_key("error.type")
+      expect(root.status.code).not_to eq(::OpenTelemetry::Trace::Status::ERROR)
+    end
+
+    it "sets error.type to _OTHER when the failure has no name" do
+      backend = create_backend
+      backend.set_failure(nil)
+      backend.complete
+
+      root = root_span_of(backend)
+      expect(root.attributes["error.type"]).to eq("_OTHER")
+      expect(root.status.code).to eq(::OpenTelemetry::Trace::Status::ERROR)
+    end
+  end
+
   describe "#supports_multiple_errors?" do
     it "returns true (multiple exception events on one span)" do
       expect(create_backend.supports_multiple_errors?).to eq(true)

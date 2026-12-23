@@ -105,6 +105,14 @@ describe Appsignal::Transaction::ExtensionBackend do
       expect { backend.set_attributes("db.system.name" => "redis") }.to_not raise_error
     end
 
+    it "drops #set_failure without touching the handle" do
+      expect(handle).to_not receive(:set_error)
+      expect(handle).to_not receive(:set_metadata)
+      expect(handle).to_not receive(:set_sample_data)
+
+      expect { backend.set_failure("RuntimeError") }.to_not raise_error
+    end
+
     it "serializes the sample data to Data and forwards #set_sample_data to the handle" do
       raw = { "a" => 1 }
       data = Appsignal::Utils::Data.generate(raw)

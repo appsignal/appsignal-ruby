@@ -51,7 +51,7 @@ module Appsignal
           transaction.add_opentelemetry_attributes(
             Appsignal::EventFormatter.opentelemetry_attributes(name, payload)
           )
-          record_error_type(transaction, payload)
+          record_failure(transaction, payload)
           transaction.finish_event(
             name.to_s,
             title,
@@ -60,23 +60,20 @@ module Appsignal
           )
         end
 
-        # Says what kind of failure ended the event, which the OpenTelemetry
-        # semantic conventions ask for on a span whose operation failed.
+        # Marks the event's span as failed when the instrumented block raised.
         #
         # ActiveSupport puts the exception in the payload when the instrumented
         # block raised, and it does so before it hands control to any of the
         # paths this integration hooks into. So the failure is readable here and
         # there is nothing to rescue, whether the event was reported through a
         # block or through a `start` and `finish` pair.
-        def record_error_type(transaction, payload)
+        def record_failure(transaction, payload)
           return unless payload.is_a?(Hash)
 
           error = payload[:exception_object]
           return unless error
 
-          transaction.add_opentelemetry_attributes(
-            Appsignal::OpenTelemetry::ErrorType.attributes_for(error.class.name)
-          )
+          transaction.record_failure(error.class.name)
         end
 
         # Events starting with a bang are internal to Rails. An event that the

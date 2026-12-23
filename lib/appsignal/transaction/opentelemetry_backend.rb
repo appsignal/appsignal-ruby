@@ -391,12 +391,18 @@ module Appsignal
         end
 
         span.add_event("exception", :attributes => attributes)
-        # `error.type` is what the semantic conventions read to tell what kind of
-        # failure ended the operation. It is an attribute of the span, unlike the
-        # `exception.type` above, which is an attribute of the exception event.
-        # When a span collects more than one error the last one wins, because a
-        # span can only say one thing here.
-        span.add_attributes(Appsignal::OpenTelemetry::ErrorType.attributes_for(class_name))
+        set_failure(class_name)
+      end
+
+      # Marks AppSignal's current span as failed. The semantic conventions ask
+      # for both the error status and `error.type` on a span whose operation
+      # failed. `error.type` is an attribute of the span, unlike the
+      # `exception.type` of an exception event. When a span fails more than
+      # once the last `error.type` wins, because a span can only say one thing
+      # here.
+      def set_failure(error_type)
+        span = current_span
+        span.add_attributes(Appsignal::OpenTelemetry::ErrorType.attributes_for(error_type))
         span.status = ::OpenTelemetry::Trace::Status.error
       end
 

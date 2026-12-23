@@ -93,6 +93,13 @@ module Appsignal
         raise NotImplementedError
       end
 
+      # Marks the span the backend is currently recording as failed.
+      # `error_type` names the kind of failure, such as an exception's class
+      # name. Only meaningful in collector mode; agent mode has no span to mark.
+      def set_failure(_error_type)
+        raise NotImplementedError
+      end
+
       # Whether the backend can hold more than one error on a single
       # transaction. When it can't (agent mode), the Transaction reports the
       # extra errors as duplicate transactions instead.

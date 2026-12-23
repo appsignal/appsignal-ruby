@@ -3666,6 +3666,41 @@ describe Appsignal do
         expect(span.attributes["appsignal.body"]).to eq("body")
         # The block raised, so the operation the span describes failed.
         expect(span.attributes["error.type"]).to eq("ExampleException")
+        expect(span.status.code).to eq(::OpenTelemetry::Trace::Status::ERROR)
+        expect(root_span.status.code).not_to eq(::OpenTelemetry::Trace::Status::ERROR)
+      end
+    end
+
+    describe "when an error is raised in a nested block" do
+      def perform
+        expect do
+          Appsignal.instrument("outer", "outer title") do
+            Appsignal.instrument("inner", "inner title") { raise ExampleException, "foo" }
+          end
+        end.to raise_error(ExampleException, "foo")
+      end
+
+      it "in agent mode", :agent_mode do
+        start_agent
+        set_current_transaction(transaction)
+        perform
+
+        expect(transaction).to include_event("name" => "outer", "title" => "outer title")
+        expect(transaction).to include_event("name" => "inner", "title" => "inner title")
+      end
+
+      it "in collector mode", :collector_mode do
+        start_collector_agent
+        set_current_transaction(transaction)
+        perform
+        Appsignal::Transaction.complete_current!
+
+        # The error escaped both blocks, so both operations failed.
+        expect(event_spans.size).to eq(2)
+        event_spans.each do |span|
+          expect(span.attributes["error.type"]).to eq("ExampleException")
+          expect(span.status.code).to eq(::OpenTelemetry::Trace::Status::ERROR)
+        end
       end
     end
 
@@ -3697,6 +3732,7 @@ describe Appsignal do
         # instead.
         expect(event_spans).to be_empty
         expect(root_span.attributes).not_to have_key("error.type")
+        expect(root_span.status.code).not_to eq(::OpenTelemetry::Trace::Status::ERROR)
       end
     end
 
@@ -3730,6 +3766,7 @@ describe Appsignal do
         # Throwing a symbol is control flow rather than a failure, so there is
         # no kind of failure to report.
         expect(span.attributes).not_to have_key("error.type")
+        expect(span.status.code).not_to eq(::OpenTelemetry::Trace::Status::ERROR)
       end
     end
   end
