@@ -64,10 +64,6 @@ module Appsignal
       FATAL => 7
     }.freeze
 
-    # Logging severity threshold
-    # @return [Integer]
-    attr_reader :level
-
     # rubocop:disable Lint/MissingSuper
 
     # Create a new logger instance
@@ -83,7 +79,6 @@ module Appsignal
 
       @group = group
       @level = level
-      @silenced = false
       @format = validated_format(format)
       @mutex = Mutex.new
       @default_attributes = attributes
@@ -91,6 +86,12 @@ module Appsignal
       @loggers = []
     end
     # rubocop:enable Lint/MissingSuper
+
+    # Logging severity threshold
+    # @return [Integer]
+    def level
+      silenced_level || @level
+    end
 
     # Sets the formatter for this logger and all broadcasted loggers.
     # @param formatter [Proc] The formatter to use for log messages.
@@ -113,7 +114,8 @@ module Appsignal
 
       # If the logger is silenced, we do not log *or broadcast* messages
       # below the log level.
-      return true if @silenced && severity < @level
+      silence_level = silenced_level
+      return true if silence_level && severity < silence_level
 
       # Ensure that the block is only run once, even if several loggers
       # are being broadcasted to.
@@ -222,16 +224,17 @@ module Appsignal
     # - https://github.com/rails/rails/blob/e11ebc04cfbe41c06cdfb70ee5a9fdbbd98bb263/activesupport/lib/active_support/logger.rb#L60-L76
     # - https://github.com/rails/rails/blob/e11ebc04cfbe41c06cdfb70ee5a9fdbbd98bb263/activesupport/lib/active_support/logger_silence.rb
     #
+    # The silencing only applies to the current thread (or fiber), so
+    # overlapping calls do not affect each other.
+    #
     # @param severity [Integer] The minimum severity level to log during the block.
     # @return [Object] The return value of the block.
     def silence(severity = ERROR, &block)
-      previous_level = @level
-      @level = severity
-      @silenced = true
+      previous_level = silenced_level
+      Thread.current[silenced_level_key] = severity
       block.call(self)
     ensure
-      @level = previous_level
-      @silenced = false
+      Thread.current[silenced_level_key] = previous_level
     end
 
     # Adds a logger to broadcast log messages to.
@@ -296,6 +299,16 @@ module Appsignal
     private
 
     attr_reader :default_attributes, :appsignal_attributes
+
+    # `Thread#[]` is local to the current fiber. The key includes the object ID,
+    # so that each logger, including clones of it, is silenced on its own.
+    def silenced_level_key
+      :"appsignal_logger_silenced_level_#{object_id}"
+    end
+
+    def silenced_level
+      Thread.current[silenced_level_key]
+    end
 
     def add_with_attributes(severity, message, group, attributes, &block)
       @appsignal_attributes = default_attributes.merge(attributes)
