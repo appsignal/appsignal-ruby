@@ -1614,6 +1614,10 @@ module Appsignal
     end
     def initialize(group, level: INFO, format: AUTODETECT, attributes: {}); end
 
+    # Logging severity threshold
+    sig { returns(Integer) }
+    def level; end
+
     # Sets the formatter for this logger and all broadcasted loggers.
     # 
     # _@param_ `formatter` — The formatter to use for log messages.
@@ -1678,6 +1682,9 @@ module Appsignal
     # - https://github.com/rails/rails/blob/e11ebc04cfbe41c06cdfb70ee5a9fdbbd98bb263/activesupport/lib/active_support/logger.rb#L60-L76
     # - https://github.com/rails/rails/blob/e11ebc04cfbe41c06cdfb70ee5a9fdbbd98bb263/activesupport/lib/active_support/logger_silence.rb
     # 
+    # The silencing only applies to the current thread (or fiber), so
+    # overlapping calls do not affect each other.
+    # 
     # _@param_ `severity` — The minimum severity level to log during the block.
     # 
     # _@return_ — The return value of the block.
@@ -1740,10 +1747,6 @@ module Appsignal
     # _@param_ `logger` — The logger to add to the broadcast list.
     sig { params(logger: Logger).returns(T::Array[Logger]) }
     def broadcast_to(logger); end
-
-    # Logging severity threshold
-    sig { returns(Integer) }
-    attr_reader :level
   end
 
   module Probes

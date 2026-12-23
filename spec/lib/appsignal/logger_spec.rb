@@ -890,6 +890,54 @@ describe Appsignal::Logger do
         perform
       end
     end
+
+    describe "when called from overlapping threads" do
+      it "restores the log level after every thread is done" do
+        first_in, first_out, second_in, second_out = Array.new(4) { Queue.new }
+
+        first = Thread.new do
+          logger.silence do
+            first_in << true
+            first_out.pop
+          end
+        end
+        first_in.pop
+        second = Thread.new do
+          logger.silence do
+            second_in << true
+            second_out.pop
+          end
+        end
+        second_in.pop
+        first_out << true
+        first.join
+        second_out << true
+        second.join
+
+        expect(logger.level).to eq(::Logger::DEBUG)
+      end
+
+      it "does not silence other threads" do
+        other_device = StringIO.new
+        logger.broadcast_to(::Logger.new(other_device))
+
+        logger.silence do
+          Thread.new { logger.add(::Logger::INFO, "Log message") }.join
+        end
+
+        expect(other_device.string).to include("Log message")
+      end
+    end
+
+    it "keeps the outer level after a nested call" do
+      logger.silence(::Logger::WARN) do
+        logger.silence(::Logger::FATAL) do
+          expect(logger.level).to eq(::Logger::FATAL)
+        end
+        expect(logger.level).to eq(::Logger::WARN)
+      end
+      expect(logger.level).to eq(::Logger::DEBUG)
+    end
   end
 
   describe "#broadcast_to" do
