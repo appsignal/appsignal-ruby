@@ -69,6 +69,8 @@ module Appsignal
         # there is nothing to rescue, whether the event was reported through a
         # block or through a `start` and `finish` pair.
         def record_error_type(transaction, payload)
+          return unless payload.is_a?(Hash)
+
           error = payload[:exception_object]
           return unless error
 

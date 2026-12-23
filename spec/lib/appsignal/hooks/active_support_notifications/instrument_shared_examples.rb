@@ -301,6 +301,70 @@ shared_examples "activesupport instrument override" do
     end
   end
 
+  describe "an event whose payload is not a Hash" do
+    def perform
+      as.instrument("object.payload", Object.new) { "value" }
+    end
+
+    it "in agent mode", :agent_mode do
+      start_agent
+      transaction = http_request_transaction
+      set_current_transaction(transaction)
+      as.notifier = notifier
+
+      expect(perform).to eq "value"
+      expect(transaction).to include_event("name" => "object.payload")
+    end
+
+    it "in collector mode", :collector_mode do
+      start_collector_agent
+      transaction = http_request_transaction
+      set_current_transaction(transaction)
+      as.notifier = notifier
+
+      expect(perform).to eq "value"
+      Appsignal::Transaction.complete_current!
+
+      span = event_span_for("object.payload")
+      expect(span).not_to be_nil
+      expect(span.attributes).not_to have_key("error.type")
+    end
+  end
+
+  describe "an event whose payload is a Struct" do
+    # A Struct responds to `[]`, but raises for a key that is not one of its
+    # members.
+    let(:payload_class) { Struct.new(:user_id) }
+
+    def perform
+      as.instrument("struct.payload", payload_class.new(1)) { "value" }
+    end
+
+    it "in agent mode", :agent_mode do
+      start_agent
+      transaction = http_request_transaction
+      set_current_transaction(transaction)
+      as.notifier = notifier
+
+      expect(perform).to eq "value"
+      expect(transaction).to include_event("name" => "struct.payload")
+    end
+
+    it "in collector mode", :collector_mode do
+      start_collector_agent
+      transaction = http_request_transaction
+      set_current_transaction(transaction)
+      as.notifier = notifier
+
+      expect(perform).to eq "value"
+      Appsignal::Transaction.complete_current!
+
+      span = event_span_for("struct.payload")
+      expect(span).not_to be_nil
+      expect(span.attributes).not_to have_key("error.type")
+    end
+  end
+
   describe "an event with a non-string name" do
     def perform
       as.instrument(:not_a_string) {} # rubocop:disable Lint/EmptyBlock
