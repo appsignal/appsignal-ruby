@@ -327,6 +327,42 @@ if DependencyHelper.que_present?
         end
       end
 
+      # Que 1 and up run a job synchronously by calling `_run` with the
+      # `reraise_errors` keyword argument.
+      context "when run synchronously", :if => DependencyHelper.que1_present? do
+        def perform
+          job.run("post_id_123", "user_id_123")
+        end
+
+        describe "creates a transaction for the job" do
+          it "in agent mode", :agent_mode do
+            start_agent
+            expect { perform }.to change { created_transactions.length }.by(1)
+
+            transaction = last_transaction
+            expect(transaction).to have_namespace(Appsignal::Transaction::BACKGROUND_JOB)
+            expect(transaction).to include_event("name" => "perform_job.que")
+            expect(transaction).to include_params(
+              "arguments" => %w[post_id_123 user_id_123]
+            )
+            expect(transaction).to be_completed
+          end
+
+          it "in collector mode", :collector_mode do
+            start_collector_agent
+            expect { perform }.to change { created_transactions.length }.by(1)
+
+            expect(root_span.attributes["appsignal.namespace"]).to eq("background")
+            span = event_spans.find { |s| s.name == "perform_job.que" }
+            expect(span.parent_span_id).to eq(root_span.span_id)
+            expect(
+              JSON.parse(root_span.attributes["appsignal.function.parameters"])["arguments"]
+            ).to eq(%w[post_id_123 user_id_123])
+            expect(last_transaction).to be_completed
+          end
+        end
+      end
+
       # Que only has tags from version 1.0 on, and they are the only carrier the
       # trace context can ride on, so this is Que 1 and up only.
       context "with incoming trace context", :if => DependencyHelper.que1_present? do
