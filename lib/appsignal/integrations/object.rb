@@ -16,20 +16,16 @@ class Object
   # @see https://docs.appsignal.com/ruby/instrumentation/method-instrumentation.html
   #   Method instrumentation documentation.
   def self.appsignal_instrument_class_method(method_name, options = {})
-    singleton_class.send \
-      :alias_method, "appsignal_uninstrumented_#{method_name}", method_name
-    singleton_class.send(:define_method, method_name) do |*args, &block|
-      name = options.fetch(:name) do
+    # The documentation promises a NameError for a method that doesn't exist.
+    singleton_class.instance_method(method_name)
+    instrumentation = appsignal_instrumentation_module(method_name) do
+      options.fetch(:name) do
         "#{method_name}.class_method.#{appsignal_reverse_class_name}.other"
       end
-      Appsignal.instrument name do
-        send "appsignal_uninstrumented_#{method_name}", *args, &block
-      end
     end
+    singleton_class.prepend(instrumentation)
 
-    return unless singleton_class.respond_to?(:ruby2_keywords, true)
-
-    singleton_class.send(:ruby2_keywords, method_name)
+    method_name
   end
 
   # Instruments an instance method with AppSignal monitoring.
@@ -41,16 +37,36 @@ class Object
   # @see https://docs.appsignal.com/ruby/instrumentation/method-instrumentation.html
   #   Method instrumentation documentation.
   def self.appsignal_instrument_method(method_name, options = {})
-    alias_method "appsignal_uninstrumented_#{method_name}", method_name
-    define_method method_name do |*args, &block|
-      name = options.fetch(:name) do
+    # The documentation promises a NameError for a method that doesn't exist.
+    instance_method(method_name)
+    instrumentation = appsignal_instrumentation_module(method_name) do
+      options.fetch(:name) do
         "#{method_name}.#{appsignal_reverse_class_name}.other"
       end
-      Appsignal.instrument name do
-        send "appsignal_uninstrumented_#{method_name}", *args, &block
+    end
+    prepend(instrumentation)
+
+    method_name
+  end
+
+  # @!visibility private
+  def self.appsignal_instrumentation_module(method_name, &event_name)
+    Module.new do
+      if RUBY_VERSION >= "3.0"
+        define_method method_name do |*args, **kwargs, &block|
+          Appsignal.instrument(instance_exec(&event_name)) do
+            super(*args, **kwargs, &block)
+          end
+        end
+      else
+        define_method method_name do |*args, &block|
+          Appsignal.instrument(instance_exec(&event_name)) do
+            super(*args, &block)
+          end
+        end
+        ruby2_keywords method_name
       end
     end
-    ruby2_keywords method_name if respond_to?(:ruby2_keywords, true)
   end
 
   # @!visibility private

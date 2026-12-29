@@ -221,6 +221,83 @@ describe Object do
             expect(instance.foo { 42 }).to eq(42)
           end
         end
+
+        describe "with a method defined in a prepended module" do
+          let(:klass) do
+            Class.new do
+              prepend(Module.new do
+                def foo
+                  1
+                end
+              end)
+
+              appsignal_instrument_method :foo
+            end
+          end
+
+          def perform
+            expect(instance.foo).to eq(1)
+          end
+
+          it "in agent mode", :agent_mode do
+            start_agent
+            set_current_transaction(transaction)
+            perform
+
+            expect(transaction).to include_event("name" => "foo.AnonymousClass.other")
+          end
+
+          it "in collector mode", :collector_mode do
+            start_collector_agent
+            set_current_transaction(transaction)
+            perform
+            Appsignal::Transaction.complete_current!
+
+            expect(event_spans.size).to eq(1)
+            expect(event_spans.first.parent_span_id).to eq(root_span.span_id)
+            expect(event_spans.first.name).to eq("foo.AnonymousClass.other")
+          end
+        end
+
+        describe "with a prepended module that calls super" do
+          let(:klass) do
+            Class.new do
+              def foo
+                1
+              end
+              prepend(Module.new do
+                def foo
+                  super + 1
+                end
+              end)
+
+              appsignal_instrument_method :foo
+            end
+          end
+
+          def perform
+            expect(instance.foo).to eq(2)
+          end
+
+          it "in agent mode", :agent_mode do
+            start_agent
+            set_current_transaction(transaction)
+            perform
+
+            expect(transaction).to include_event("name" => "foo.AnonymousClass.other")
+          end
+
+          it "in collector mode", :collector_mode do
+            start_collector_agent
+            set_current_transaction(transaction)
+            perform
+            Appsignal::Transaction.complete_current!
+
+            expect(event_spans.size).to eq(1)
+            expect(event_spans.first.parent_span_id).to eq(root_span.span_id)
+            expect(event_spans.first.name).to eq("foo.AnonymousClass.other")
+          end
+        end
       end
 
       context "when not active" do
@@ -229,6 +306,14 @@ describe Object do
         it "does not instrument, but still calls the method" do
           expect(Appsignal.active?).to be_falsy
           expect(call_with_arguments).to eq(["abc", { :foo => "bar" }, 2])
+        end
+      end
+
+      context "with a method that doesn't exist" do
+        it "raises a NameError" do
+          expect do
+            Class.new { appsignal_instrument_method :foo }
+          end.to raise_error(NameError, /foo/)
         end
       end
     end
@@ -452,6 +537,87 @@ describe Object do
             expect(klass.bar { 42 }).to eq(42)
           end
         end
+
+        describe "with a method defined in a prepended module" do
+          let(:klass) do
+            Class.new do
+              class << self
+                prepend(Module.new do
+                  def bar
+                    2
+                  end
+                end)
+              end
+
+              appsignal_instrument_class_method :bar
+            end
+          end
+
+          def perform
+            expect(klass.bar).to eq(2)
+          end
+
+          it "in agent mode", :agent_mode do
+            start_agent
+            set_current_transaction(transaction)
+            perform
+
+            expect(transaction).to include_event("name" => "bar.class_method.AnonymousClass.other")
+          end
+
+          it "in collector mode", :collector_mode do
+            start_collector_agent
+            set_current_transaction(transaction)
+            perform
+            Appsignal::Transaction.complete_current!
+
+            expect(event_spans.size).to eq(1)
+            expect(event_spans.first.parent_span_id).to eq(root_span.span_id)
+            expect(event_spans.first.name).to eq("bar.class_method.AnonymousClass.other")
+          end
+        end
+
+        describe "with a prepended module that calls super" do
+          let(:klass) do
+            Class.new do
+              def self.bar
+                2
+              end
+              class << self
+                prepend(Module.new do
+                  def bar
+                    super + 1
+                  end
+                end)
+              end
+
+              appsignal_instrument_class_method :bar
+            end
+          end
+
+          def perform
+            expect(klass.bar).to eq(3)
+          end
+
+          it "in agent mode", :agent_mode do
+            start_agent
+            set_current_transaction(transaction)
+            perform
+
+            expect(transaction).to include_event("name" => "bar.class_method.AnonymousClass.other")
+          end
+
+          it "in collector mode", :collector_mode do
+            start_collector_agent
+            set_current_transaction(transaction)
+            perform
+            Appsignal::Transaction.complete_current!
+
+            expect(event_spans.size).to eq(1)
+            expect(event_spans.first.parent_span_id).to eq(root_span.span_id)
+            expect(event_spans.first.name).to eq("bar.class_method.AnonymousClass.other")
+          end
+        end
       end
 
       context "when not active" do
@@ -460,6 +626,14 @@ describe Object do
         it "does not instrument, but still call the method" do
           expect(Appsignal.active?).to be_falsy
           expect(call_with_arguments).to eq(["abc", { :foo => "bar" }, 2])
+        end
+      end
+
+      context "with a method that doesn't exist" do
+        it "raises a NameError" do
+          expect do
+            Class.new { appsignal_instrument_class_method :bar }
+          end.to raise_error(NameError, /bar/)
         end
       end
     end

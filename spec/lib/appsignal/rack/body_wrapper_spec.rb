@@ -55,6 +55,22 @@ describe Appsignal::Rack::BodyWrapper do
     expect(wrapped.some_method).to eq(:some_value)
   end
 
+  it_in_both_modes "forwards arguments, keyword arguments and a block to the body" do
+    body = Class.new do
+      def each
+      end
+
+      def some_method(positional, options = {}, keyword: nil)
+        [positional, options, keyword, yield]
+      end
+    end.new
+
+    wrapped = described_class.wrap(body, transaction)
+    expect(wrapped.some_method("abc", { :foo => "bar" }, :keyword => 1) { 2 })
+      .to eq(["abc", { :foo => "bar" }, 1, 2])
+    expect(wrapped.some_method("abc", :keyword => 1) { 2 }).to eq(["abc", {}, 1, 2])
+  end
+
   it_in_both_modes "doesn't respond to methods the Rack::BodyProxy doesn't respond to" do
     body = Rack::BodyProxy.new(["body"])
     wrapped = described_class.wrap(body, transaction)
