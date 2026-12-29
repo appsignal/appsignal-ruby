@@ -129,7 +129,7 @@ module Appsignal
 
     # @!visibility private
     module QuePlugin
-      def _run(*args)
+      def _run(*args, **kwargs)
         local_attrs = respond_to?(:que_attrs) ? que_attrs : attrs
         tags = local_attrs.dig(:data, :tags)
 
