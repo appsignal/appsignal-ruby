@@ -3,7 +3,7 @@ describe Appsignal::Hooks::DelayedJobHook do
     let(:options) { {} }
     before do
       stub_const("Delayed::Plugin", Class.new do
-        def self.callbacks
+        def self.callbacks(&_block)
         end
       end)
       stub_const("Delayed::Worker", Class.new do
