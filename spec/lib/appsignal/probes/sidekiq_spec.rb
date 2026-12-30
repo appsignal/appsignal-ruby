@@ -271,9 +271,9 @@ describe Appsignal::Probes::SidekiqProbe do
 
           it "doesn't create metrics for nil values in agent mode", :agent_mode do
             start_agent
-            expect_gauge("connection_count").never
-            expect_gauge("memory_usage").never
-            expect_gauge("memory_usage_rss").never
+            expect_no_gauge("connection_count")
+            expect_no_gauge("memory_usage")
+            expect_no_gauge("memory_usage_rss")
             perform
           end
 
@@ -332,9 +332,9 @@ describe Appsignal::Probes::SidekiqProbe do
         describe "the redis info gauges" do
           it "does not collect redis metrics in agent mode", :agent_mode do
             start_agent
-            expect_gauge("connection_count", 2).never
-            expect_gauge("memory_usage", 1024).never
-            expect_gauge("memory_usage_rss", 512).never
+            expect_no_gauge("connection_count", 2)
+            expect_no_gauge("memory_usage", 1024)
+            expect_no_gauge("memory_usage_rss", 512)
             probe.call
           end
 
@@ -389,6 +389,11 @@ describe Appsignal::Probes::SidekiqProbe do
       expect(Appsignal).to receive(:set_gauge)
         .with("sidekiq_#{key}", value, expected_default_tags.merge(tags))
         .and_call_original
+    end
+
+    def expect_no_gauge(key, value = anything, tags = {})
+      expect(Appsignal).not_to receive(:set_gauge)
+        .with("sidekiq_#{key}", value, expected_default_tags.merge(tags))
     end
 
     # The full set of gauges the probe emits over two `#call`s, asserted in
