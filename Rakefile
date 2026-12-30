@@ -72,6 +72,8 @@ end
 # the audit can say which combination is missing one. Uploaded even when the run
 # fails, because the list is written either way and the audit needs to tell a
 # crashed job apart from a combination that legitimately runs nothing.
+# A rerun of the job uploads under the same name and must replace the list of
+# the attempt it reruns, or the audit may read that attempt's list instead.
 def example_list_upload_step(key)
   {
     "name" => "Upload example list",
@@ -81,7 +83,8 @@ def example_list_upload_step(key)
       "name" => key,
       "path" => "tmp/examples-*.json",
       "if-no-files-found" => "error",
-      "retention-days" => 1
+      "retention-days" => 1,
+      "overwrite" => true
     }
   }
 end
