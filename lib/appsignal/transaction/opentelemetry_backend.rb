@@ -362,7 +362,7 @@ module Appsignal
       # match the processor's `ErrorSubCause`. Separate cause events would each
       # become their own incident. Each cause carries only the part of its
       # backtrace that is not shared (see `trim_shared_tail`).
-      def set_error(class_name, message, backtrace, causes, _root_cause_missing)
+      def set_error(class_name, message, backtrace, causes, _root_cause_missing, wrapped_by = nil) # rubocop:disable Metrics/ParameterLists
         @error_set = true
         span = current_span
         error_lines = Array(backtrace)
@@ -373,6 +373,7 @@ module Appsignal
           "exception.stacktrace" => error_lines.join("\n"),
           "appsignal.alert_this_error" => true
         }
+        attributes["appsignal.wrapped_by"] = wrapped_by if wrapped_by
 
         unless causes.empty?
           attributes["appsignal.error_causes"] = Appsignal::Utils::JSON.generate(
@@ -395,8 +396,11 @@ module Appsignal
         # failure ended the operation. It is an attribute of the span, unlike the
         # `exception.type` above, which is an attribute of the exception event.
         # When a span collects more than one error the last one wins, because a
-        # span can only say one thing here.
-        span.add_attributes(Appsignal::OpenTelemetry::ErrorType.attributes_for(class_name))
+        # span can only say one thing here. The operation ended with the wrapper,
+        # not with the error it wraps, so a wrapper names the error type.
+        span.add_attributes(
+          Appsignal::OpenTelemetry::ErrorType.attributes_for(wrapped_by || class_name)
+        )
         span.status = ::OpenTelemetry::Trace::Status.error
       end
 

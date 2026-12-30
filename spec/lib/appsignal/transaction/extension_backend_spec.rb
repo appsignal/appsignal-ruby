@@ -140,6 +140,40 @@ describe Appsignal::Transaction::ExtensionBackend do
       backend.set_error("RuntimeError", "boom", ["line 1"], causes, false)
     end
 
+    it "adds the wrapper's class name to the tags sample data" do
+      allow(handle).to receive(:set_error)
+      allow(handle).to receive(:set_sample_data)
+      backend.set_error("RuntimeError", "boom", ["line 1"], [], false, "WrapperError")
+
+      tags = Appsignal::Utils::Data.generate("foo" => "bar", "wrapped_by" => "WrapperError")
+      expect(handle).to receive(:set_sample_data).with("tags", tags)
+      backend.set_sample_data("tags", "foo" => "bar")
+    end
+
+    it "keeps a wrapped_by tag already in the tags sample data" do
+      allow(handle).to receive(:set_error)
+      allow(handle).to receive(:set_sample_data)
+      backend.set_error("RuntimeError", "boom", ["line 1"], [], false, "WrapperError")
+
+      string_key_tags = Appsignal::Utils::Data.generate("wrapped_by" => "customer value")
+      expect(handle).to receive(:set_sample_data).with("tags", string_key_tags)
+      backend.set_sample_data("tags", "wrapped_by" => "customer value")
+
+      symbol_key_tags = Appsignal::Utils::Data.generate(:wrapped_by => "customer value")
+      expect(handle).to receive(:set_sample_data).with("tags", symbol_key_tags)
+      backend.set_sample_data("tags", :wrapped_by => "customer value")
+    end
+
+    it "leaves the tags sample data as given when the error was not unwrapped" do
+      allow(handle).to receive(:set_error)
+      allow(handle).to receive(:set_sample_data)
+      backend.set_error("RuntimeError", "boom", ["line 1"], [], false)
+
+      tags = Appsignal::Utils::Data.generate("foo" => "bar")
+      expect(handle).to receive(:set_sample_data).with("tags", tags)
+      backend.set_sample_data("tags", "foo" => "bar")
+    end
+
     it "forwards #finish to the handle and returns its value" do
       expect(handle).to receive(:finish).with(0).and_return(true)
       expect(backend.finish).to eq(true)
